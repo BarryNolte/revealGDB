@@ -12,7 +12,7 @@ import { RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { GridColumnState, GridColumnsSettings, GridName } from "../../common/grid-column-types";
 import type { GdbSettings } from "../../common/settings-types";
 
-export type UseGridColumnStateResult = {
+type UseGridColumnStateResult = {
   /** Saved column states, or undefined if not yet loaded or no saved state. */
   savedColumns: GridColumnState[] | undefined;
   /** Whether the saved state has been loaded (even if no saved state exists). */
@@ -82,6 +82,7 @@ function extractColumnState(columns: Column[]): GridColumnState[] {
  * @param savedColumns - savedColumns parameter.
  * @returns The computed result produced by this operation.
  */
+/** @public */
 export function applySavedColumnsToGrid(
   grid: GridComponent | TreeGridComponent,
   savedColumns: GridColumnState[],
@@ -248,6 +249,7 @@ export function useGridColumnState(
 /**
  * Performs reset all grid column defaults as part of this module's public API.
  */
+/** @public */
 export function resetAllGridColumnDefaults(): void {
   window.ipcToMain.commands.app.notifyMain({
     command: "reset-grid-columns",

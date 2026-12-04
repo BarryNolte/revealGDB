@@ -50,7 +50,8 @@ export class WslUtilities {
    * @returns The resulting collection produced by this operation.
    */
   static getWslSerialPorts(): string[] {
-    const buf = execSync('wsl -e sh -c "ls -l /sys/class/tty/*/device/driver"', {
+    // wsl is a system command on Windows; not from a package manager
+    const buf = execSync('wsl.exe -e sh -c "ls -l /sys/class/tty/*/device/driver"', {
       encoding: "buffer",
     });
     const stdoutString = WslUtilities.bufferToAsciiString(buf);

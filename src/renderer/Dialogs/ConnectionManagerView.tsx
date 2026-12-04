@@ -18,12 +18,12 @@ import DragAndDropList, {
 } from "../Components/DragAndDropList/DragAndDropList";
 import { ConnectionGridRow } from "./connectionManagerModel";
 
-export type ShellOptionView = {
+type ShellOptionView = {
   key: string;
   label: string;
 };
 
-export type ConnectionManagerViewProps = {
+type ConnectionManagerViewProps = {
   hideDialog: boolean;
   shellOptions: ShellOptionView[];
   isWslShellSelected: boolean;

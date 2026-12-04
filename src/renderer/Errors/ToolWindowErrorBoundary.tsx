@@ -7,12 +7,12 @@
 import { Component, ErrorInfo, ReactNode } from "react";
 import "./error-boundaries.css";
 
-export type ToolWindowErrorBoundaryProps = {
+type ToolWindowErrorBoundaryProps = {
   title: string;
   children: ReactNode;
 };
 
-export type ToolWindowErrorBoundaryState = {
+type ToolWindowErrorBoundaryState = {
   hasError: boolean;
   errorMessage: string;
 };

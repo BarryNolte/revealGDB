@@ -8,7 +8,7 @@ import { useEffect } from "react";
 
 import { gdbBreakpoint, gdbShowSourceInfo } from "../../common/gdb-state-types";
 
-export type SourceIpcSubscriptionHandlers = {
+type SourceIpcSubscriptionHandlers = {
   onSourceFile: (data: gdbShowSourceInfo) => void;
   onBreakpoints: (data: Map<string, gdbBreakpoint>) => void;
 };

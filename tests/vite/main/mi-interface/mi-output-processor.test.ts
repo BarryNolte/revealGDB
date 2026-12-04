@@ -15,11 +15,12 @@ import { gdbStateDatabase } from "../../../../src/main/mi-interface/gdb-state-da
 import { MiOutputProcessor } from "../../../../src/main/mi-interface/mi-output-processor";
 import { MiOutputHost } from "../../../../src/main/mi-interface/mi-output-types";
 
-const { mockWebContentsSend, notifierMock, setNotifierWatching } = vi.hoisted(() => {
+const { mockWebContentsSend, mockSendToAllRenderers, notifierMock, setNotifierWatching } = vi.hoisted(() => {
   let watchingConsole = false;
 
   return {
     mockWebContentsSend: vi.fn(),
+    mockSendToAllRenderers: vi.fn(),
     notifierMock: {
       notifyGdbStartup: vi.fn(),
       isWatchingConsole: vi.fn(() => watchingConsole),
@@ -36,6 +37,7 @@ const { mockWebContentsSend, notifierMock, setNotifierWatching } = vi.hoisted(()
 
 vi.mock("../../../../src/main/ipc-sender", () => ({
   sendToRenderer: mockWebContentsSend,
+  sendToAllRenderers: mockSendToAllRenderers,
 }));
 
 vi.mock("../../../../src/main/utilities/ConnectionNotifier", () => ({
@@ -75,13 +77,13 @@ describe("MiOutputProcessor integration", () => {
     expect(host.gdbDB.registers.get("1")?.value).toBe("0x1");
     expect(host.gdbDB.threads.size).toBe(1);
     expect(host.gdbDB.stackFrames[0]?.func).toBe("main");
-    expect(mockWebContentsSend).toHaveBeenCalledWith(
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith(
       "data-threads",
       expect.objectContaining({
         th: host.gdbDB.threads,
       }),
     );
-    expect(mockWebContentsSend).toHaveBeenCalledWith(
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith(
       "source-file",
       expect.objectContaining({
         fileName: "a.c",

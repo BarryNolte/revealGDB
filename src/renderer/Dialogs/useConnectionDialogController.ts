@@ -38,9 +38,10 @@ const createPendingStates = (): Record<Step, StepAndState> => ({
   "target-running": { ...states["target-running"] },
 });
 
+/** @public */
 export type DefinedConnection = ConnectionConfig & { name: string };
 
-export type UseConnectionDialogControllerArgs = {
+type UseConnectionDialogControllerArgs = {
   connectionsRef?: RefObject<ConnectionManagerHandle>;
   connDlgRef: RefObject<DialogComponent | null>;
   outputRef: RefObject<HTMLDivElement | null>;

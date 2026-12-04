@@ -13,17 +13,20 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ElectronUINotifier } from "../../../../../../src/main/mi-interface/gdb-state-database/notifiers/ElectronUINotifier";
 
-const { mockWebContentsSend } = vi.hoisted(() => ({
+const { mockWebContentsSend, mockSendToAllRenderers } = vi.hoisted(() => ({
   mockWebContentsSend: vi.fn(),
+  mockSendToAllRenderers: vi.fn(),
 }));
 
 vi.mock("../../../../../../src/main/ipc-sender", () => ({
   sendToRenderer: mockWebContentsSend,
+  sendToAllRenderers: mockSendToAllRenderers,
 }));
 
 describe("ElectronUINotifier", () => {
   beforeEach(() => {
     mockWebContentsSend.mockClear();
+    mockSendToAllRenderers.mockClear();
   });
 
   it("sends locals payloads to the locals channel", () => {
@@ -34,7 +37,7 @@ describe("ElectronUINotifier", () => {
 
     notifier.sendLocals(locals as never);
 
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-locals", locals.locals);
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-locals", locals.locals);
   });
 
   it("sends undefined locals when no locals container exists", () => {
@@ -42,7 +45,7 @@ describe("ElectronUINotifier", () => {
 
     notifier.sendLocals(undefined);
 
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-locals", undefined);
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-locals", undefined);
   });
 
   it("maps stack frame, breakpoint, register, and source notifications to their channels", () => {
@@ -89,10 +92,10 @@ describe("ElectronUINotifier", () => {
     notifier.sendRegisters(registers);
     notifier.sendSourceFile(sourceInfo);
 
-    expect(mockWebContentsSend).toHaveBeenNthCalledWith(1, "stack-frames", frames);
-    expect(mockWebContentsSend).toHaveBeenNthCalledWith(2, "data-brkpts", breakpoints);
-    expect(mockWebContentsSend).toHaveBeenNthCalledWith(3, "data-register", registers);
-    expect(mockWebContentsSend).toHaveBeenNthCalledWith(4, "source-file", sourceInfo);
+    expect(mockSendToAllRenderers).toHaveBeenNthCalledWith(1, "stack-frames", frames);
+    expect(mockSendToAllRenderers).toHaveBeenNthCalledWith(2, "data-brkpts", breakpoints);
+    expect(mockSendToAllRenderers).toHaveBeenNthCalledWith(3, "data-register", registers);
+    expect(mockSendToAllRenderers).toHaveBeenNthCalledWith(4, "source-file", sourceInfo);
   });
 
   it("packages threads and groups into the thread channel payload", () => {
@@ -126,9 +129,10 @@ describe("ElectronUINotifier", () => {
 
     notifier.sendThreads(threads, groups);
 
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-threads", {
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", {
       th: threads,
       grp: groups,
     });
   });
 });
+

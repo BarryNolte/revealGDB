@@ -12,7 +12,7 @@ import { JSX, RefObject } from "react";
 import AceEditor, { IMarker } from "react-ace";
 import { menuGutterSourceWindow, menuSourceWindow } from "../utilities/Clipboard";
 
-export type GdbSourceWindowViewProps = {
+type GdbSourceWindowViewProps = {
   menuId: string;
   hasSource: boolean;
   editorRef: RefObject<AceEditor | null>;

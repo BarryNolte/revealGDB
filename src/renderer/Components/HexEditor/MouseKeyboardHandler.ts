@@ -15,7 +15,7 @@ import {
 import { resolveKeyAction } from "./HexEditorKeymap";
 
 /** Type definition for mouse event types */
-export type MouseEventType = "Over" | "Leave" | "Click";
+type MouseEventType = "Over" | "Leave" | "Click";
 
 /** Callback signature for mouse/keyboard events from view components */
 export type MouseCallback = (type: MouseEventType, value: string) => void;
@@ -27,7 +27,7 @@ type ViewType = "d" | "t";
  * Configuration object for each view type.
  * Defines how input is validated, normalized, and converted to byte values.
  */
-export type ViewInfo = {
+type ViewInfo = {
   /** Maximum characters allowed per cell */
   numAllowedChars: number;
   /** Element ID prefix for routing events */

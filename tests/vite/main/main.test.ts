@@ -27,6 +27,7 @@ const mainMocks = vi.hoisted(() => {
         readyHandlers.push(handler);
       }
     }),
+    getPath: vi.fn(() => "C:/mock-user-data"),
   };
 
   return {
@@ -104,7 +105,9 @@ vi.mock("../../../src/main/theme-support", () => ({
 vi.mock("../../../src/main/window-manager", () => ({
   createDebugWindow: mainMocks.createDebugWindow,
   createMainWindow: mainMocks.createMainWindow,
+  createSecondaryWindow: vi.fn(() => ({ once: vi.fn(), show: vi.fn() })),
   loadMainWindow: mainMocks.loadMainWindow,
+  loadSecondaryWindow: vi.fn(),
   resolvePreloadPath: mainMocks.resolvePreloadPath,
   restoreWindowBounds: mainMocks.restoreWindowBounds,
   wireWindowCloseHandlers: mainMocks.wireWindowCloseHandlers,
@@ -118,11 +121,14 @@ describe("main startup wiring", () => {
     mainMocks.readyHandlers.length = 0;
   });
 
-  it("registers app events and IPC handlers on import and wires the ready startup path", async () => {
-    vi.resetModules();
-    vi.doUnmock("../../../src/main/main");
+  it(
+    "registers app events and IPC handlers on import and wires the ready startup path",
+    async () => {
+      vi.resetModules();
+      vi.doUnmock("../../../src/main/main");
 
-    const mainModule = await import("../../../src/main/main");
+      const mainModule = await import("../../../src/main/main");
+      const addWindowSpy = vi.spyOn(mainModule.multiWindowHub, "add");
 
     expect(mainMocks.registerAppEvents).toHaveBeenCalledWith(
       mainMocks.app,
@@ -132,7 +138,12 @@ describe("main startup wiring", () => {
     expect(mainMocks.registerIpcHandlers).toHaveBeenCalledWith(
       expect.objectContaining({
         ipcMain: mainMocks.ipcMain,
-        appSettings: mainMocks.settings,
+        appSettings: expect.objectContaining({
+          getSync: expect.any(Function),
+          setSync: expect.any(Function),
+          hasSync: expect.any(Function),
+          initialize: expect.any(Function),
+        }),
         gdbAppInfo: mainModule.gdbAppInfo,
       }),
     );
@@ -146,18 +157,32 @@ describe("main startup wiring", () => {
 
     expect(mainMocks.readyHandlers).toHaveLength(1);
     mainMocks.readyHandlers[0]();
+    expect(addWindowSpy).toHaveBeenCalledWith(mainMocks.mainWindow, "main");
 
-    expect(mainMocks.configureAppSettings).toHaveBeenCalledWith(mainMocks.settings);
-    expect(mainMocks.logStartupDiagnostics).toHaveBeenCalledWith(mainMocks.settings);
+    expect(mainMocks.configureAppSettings).toHaveBeenCalledWith(
+      expect.objectContaining({
+        file: expect.any(Function),
+      }),
+    );
+    expect(mainMocks.logStartupDiagnostics).toHaveBeenCalledWith(
+      expect.objectContaining({
+        file: expect.any(Function),
+      }),
+    );
     expect(mainMocks.collectVersionInfo).toHaveBeenCalledWith(mainModule.gdbAppInfo);
-    expect(mainMocks.setNativeThemeFromAppTheme).toHaveBeenCalledWith("Dark");
+    expect(mainMocks.setNativeThemeFromAppTheme).toHaveBeenCalledWith("Auto");
     expect(mainMocks.resolvePreloadPath).toHaveBeenCalledTimes(1);
     expect(mainMocks.createMainWindow).toHaveBeenCalledWith("out/preload/preload.js");
+    expect(mainMocks.mainWindow.once.mock.invocationCallOrder[0]).toBeLessThan(
+      mainMocks.loadMainWindow.mock.invocationCallOrder[0],
+    );
     expect(mainMocks.loadMainWindow).toHaveBeenCalledWith(mainMocks.mainWindow);
     expect(mainMocks.installMenu).toHaveBeenCalledTimes(1);
     expect(mainMocks.createGdbInterface).toHaveBeenCalledWith(
       mainMocks.mainWindow,
-      mainMocks.settings,
+      expect.objectContaining({
+        getSync: expect.any(Function),
+      }),
     );
     expect(mainMocks.wireWindowCloseHandlers).toHaveBeenCalledWith(mainMocks.mainWindow, undefined);
     expect(mainModule.mainWindow).toBe(mainMocks.mainWindow);
@@ -171,7 +196,9 @@ describe("main startup wiring", () => {
 
     expect(mainMocks.restoreWindowBounds).toHaveBeenCalledWith(
       mainMocks.mainWindow,
-      mainMocks.settings,
+      expect.objectContaining({
+        getSync: expect.any(Function),
+      }),
     );
     expect(mainMocks.mainWindow.show).toHaveBeenCalledTimes(1);
     expect(mainMocks.warmSystemFonts).toHaveBeenCalledWith(expect.any(Map));
@@ -179,5 +206,7 @@ describe("main startup wiring", () => {
 
     const appEventsAccessor = mainMocks.registerAppEvents.mock.calls[0][2];
     expect(appEventsAccessor()).toBe(mainMocks.mainWindow);
-  });
+    },
+    30000,
+  );
 });

@@ -7,10 +7,8 @@
 import { forwardRef, useImperativeHandle, useRef } from "react";
 import "./ConnectionManager.css";
 import ConnectionManagerView from "./ConnectionManagerView";
-import {
-  useConnectionManagerController,
-  type ConnectionGridRow,
-} from "./useConnectionManagerController";
+import { useConnectionManagerController } from "./useConnectionManagerController";
+import type { ConnectionGridRow } from "./connectionManagerModel";
 
 export interface ConnectionManagerHandle {
   /** Opens the manager dialog and optionally invokes callback when closed. */
@@ -18,7 +16,7 @@ export interface ConnectionManagerHandle {
 }
 
 // If there are no props, keep this as an empty object type.
-export type ConnectionManagerProps = Record<never, never>;
+type ConnectionManagerProps = Record<never, never>;
 
 export const ConnectionManager = forwardRef<ConnectionManagerHandle, ConnectionManagerProps>(
   /**

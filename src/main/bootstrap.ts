@@ -2,36 +2,46 @@
  * Implements bootstrap for revealGDB runtime behavior.
  *
  * @remarks
- * Exported symbols include `SettingsLike`, `configureAppSettings`, `logStartupDiagnostics`, `warmSystemFonts`, `maybeInstallDevTools`, `collectVersionInfo`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Exported symbols include {@link SettingsLike}, {@link applyDefaultSettings}, {@link logStartupDiagnostics},
+ * {@link warmSystemFonts}, {@link maybeInstallDevTools}, and {@link collectVersionInfo}.
+ * This module handles initialization of application settings, fonts, and development tools during startup.
+ * Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ *
+ * @module main/bootstrap
  */
 import { screen } from "electron";
-import installExtension, { REACT_DEVELOPER_TOOLS } from "electron-devtools-installer";
 import { fontace } from "fontace";
 import getSystemFonts from "get-system-fonts";
-import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import type { Display } from "electron";
-import { AppSettings } from "./app-settings";
 import { debugLog } from "./utilities/logger";
 
+/**
+ * Settings object interface for bootstrap configuration.
+ *
+ * @public
+ */
 export type SettingsLike = {
-  configure: (opts: {
+  file: () => string;
+  hasSync: (key: string) => boolean;
+  setSync: (key: string, value: unknown) => void;
+  configure?: (options: {
     atomicSave: boolean;
     fileName: string;
     numSpaces: number;
     prettify: boolean;
   }) => void;
-  file: () => string;
 };
 
 /**
- * Performs configure app settings as part of this module's public API.
+ * Configures application settings store with standard options.
  *
- * @param appSettings - Value for `appSettings` consumed by this operation.
+ * @param appSettings - Settings object to configure
+ * @public
  */
 export function configureAppSettings(appSettings: SettingsLike): void {
-  appSettings.configure({
+  appSettings.configure?.({
     atomicSave: true,
     fileName: "settings.json",
     numSpaces: 2,
@@ -39,14 +49,14 @@ export function configureAppSettings(appSettings: SettingsLike): void {
   });
 }
 /**
- * Performs applyDefaultSettings as part of this module's internal workflow.
+ * Applies default settings values if not already configured.
  *
- * @param appSettings - appSettings parameter.
- * @returns The computed result produced by this operation.
+ * @param appSettings - Settings store to populate with defaults
+ * @public
  */
 
-export function applyDefaultSettings(appSettings: typeof AppSettings): void {
-  if (!fsSync.existsSync(appSettings.file())) {
+export function applyDefaultSettings(appSettings: SettingsLike): void {
+  if (!appSettings.hasSync("gdb.gui.disableAutoSymbolLoading")) {
     appSettings.setSync("gdb.gui.disableAutoSymbolLoading", false);
   }
   if (!appSettings.hasSync("gdb.dangerousCommands")) {
@@ -112,9 +122,27 @@ export function maybeInstallDevTools(isDebug: boolean): void {
     return;
   }
 
-  installExtension(REACT_DEVELOPER_TOOLS)
+  void import("electron-devtools-installer")
+    .then((module) => {
+      const installExtension =
+        typeof module.default === "function"
+          ? module.default
+          : typeof module.installExtension === "function"
+            ? module.installExtension
+            : null;
+      const reactDevToolsId = module.REACT_DEVELOPER_TOOLS ?? module.default?.REACT_DEVELOPER_TOOLS;
+
+      if (!installExtension || !reactDevToolsId) {
+        debugLog("React DevTools installer unavailable in this Electron runtime.");
+        return null;
+      }
+
+      return (installExtension as typeof module.installExtension)(reactDevToolsId);
+    })
     .then((name) => {
-      debugLog(`Installed DevTools extension: ${name}`);
+      if (name) {
+        debugLog(`Installed DevTools extension: ${name}`);
+      }
     })
     .catch((err) => {
       console.warn("Failed to install React DevTools extension:", err);

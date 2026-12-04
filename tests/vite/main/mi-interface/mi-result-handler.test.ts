@@ -15,12 +15,14 @@ import { gdbStateDatabase } from "../../../../src/main/mi-interface/gdb-state-da
 import { MiOutputHost } from "../../../../src/main/mi-interface/mi-output-types";
 import { MiResultRecordHandler } from "../../../../src/main/mi-interface/mi-result-handler";
 
-const { mockWebContentsSend } = vi.hoisted(() => ({
+const { mockWebContentsSend, mockSendToAllRenderers } = vi.hoisted(() => ({
   mockWebContentsSend: vi.fn(),
+  mockSendToAllRenderers: vi.fn(),
 }));
 
 vi.mock("../../../../src/main/ipc-sender", () => ({
   sendToRenderer: mockWebContentsSend,
+  sendToAllRenderers: mockSendToAllRenderers,
 }));
 
 describe("MiResultRecordHandler", () => {
@@ -52,7 +54,7 @@ describe("MiResultRecordHandler", () => {
     expect(ok).toBe(true);
     expect(host.gdbDB.registers.get("0")?.name).toBe("r0");
     expect(host.gdbDB.registers.get("1")?.name).toBe("r1");
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-register", host.gdbDB.registers);
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-register", host.gdbDB.registers);
   });
 
   it("returns false for unknown done-result payload", async () => {

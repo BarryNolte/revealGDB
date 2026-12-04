@@ -56,6 +56,11 @@ type IpcHarnessOptions = {
   };
   fontList?: Map<string, string>;
   gdbAppInfo?: Map<string, GdbAny>;
+  multiWindowHub?: {
+    listOpenWindows?: ReturnType<typeof vi.fn>;
+    saveWindowInfo?: ReturnType<typeof vi.fn>;
+    add?: ReturnType<typeof vi.fn>;
+  };
   isSelectedConnection?: IpcRegistrationContext["isSelectedConnection"];
 };
 /**
@@ -154,11 +159,18 @@ export function createIpcRegistrationHarness(options: IpcHarnessOptions = {}) {
     ...options.ipcMain,
   };
 
+  const multiWindowHub = options.multiWindowHub ?? {
+    listOpenWindows: vi.fn().mockReturnValue([]),
+    saveWindowInfo: vi.fn(),
+    add: vi.fn(),
+  };
+
   const context: IpcRegistrationContext = {
     ipcMain: ipcMain as never,
     appSettings: appSettings as never,
     fontList: options.fontList ?? new Map<string, string>(),
     gdbAppInfo: (options.gdbAppInfo ?? new Map<string, GdbAny>()) as never,
+    multiWindowHub: multiWindowHub as never,
     getMainWindow: () => mainWindow as never,
     getGdbInterface: () => gdbInterface as never,
     isSelectedConnection:

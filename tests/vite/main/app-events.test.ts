@@ -15,10 +15,23 @@ import { IPC_CHANNELS } from "../../../src/common/ipc-contracts";
 import { registerAppEvents } from "../../../src/main/app-events";
 import { createEventEmitterHarness } from "../../helpers/event-emitter-test-harness";
 import { createMockBrowserWindow } from "../../helpers/ipc-test-harness";
+import { BrowserWindow } from "electron";
+
+vi.mock("electron", async () => {
+  const actual = await vi.importActual("electron");
+  return {
+    ...actual,
+    BrowserWindow: {
+      ...actual.BrowserWindow,
+      getAllWindows: vi.fn(() => []),
+    },
+  };
+});
 
 describe("registerAppEvents", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([]);
   });
 
   it("sends theme-changed render notification when app resigns active", () => {
@@ -28,7 +41,12 @@ describe("registerAppEvents", () => {
       isDestroyed: vi.fn().mockReturnValue(false),
     } as never);
 
-    registerAppEvents(appInstance as never, nativeTheme as never, () => mainWindow as never);
+    registerAppEvents(
+      appInstance as never,
+      nativeTheme as never,
+      () => mainWindow as never,
+      vi.fn(),
+    );
 
     appInstance.emit("did-resign-active");
 
@@ -50,10 +68,12 @@ describe("registerAppEvents", () => {
 
     const platformSpy = vi.spyOn(process, "platform", "get").mockReturnValue("win32");
 
-    registerAppEvents(appInstance as never, nativeTheme as never, () => undefined);
+    const closeSecondaryWindows = vi.fn();
+    registerAppEvents(appInstance as never, nativeTheme as never, () => undefined, closeSecondaryWindows);
 
     appInstance.emit("window-all-closed");
 
+    expect(closeSecondaryWindows).toHaveBeenCalledTimes(1);
     expect(appInstance.quit).toHaveBeenCalledTimes(1);
     platformSpy.mockRestore();
   });
@@ -68,7 +88,14 @@ describe("registerAppEvents", () => {
       isDestroyed: vi.fn().mockReturnValue(false),
     } as never);
 
-    registerAppEvents(appInstance as never, nativeTheme as never, () => mainWindow as never);
+    vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mainWindow] as never);
+
+    registerAppEvents(
+      appInstance as never,
+      nativeTheme as never,
+      () => mainWindow as never,
+      vi.fn(),
+    );
 
     nativeTheme.emit("updated");
 

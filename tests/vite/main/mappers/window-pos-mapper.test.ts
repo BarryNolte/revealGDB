@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { mapElectronWindowToWinPos } from "../../../../src/main/mappers/window-pos-mapper";
 
 describe("mapElectronWindowToWinPos", () => {
-  it("maps window coordinates and trims the size edges", () => {
+  it("maps window coordinates and returns exact size", () => {
     const result = mapElectronWindowToWinPos({
       getPosition: () => [25, 50],
       getSize: () => [640, 480],
@@ -18,8 +18,8 @@ describe("mapElectronWindowToWinPos", () => {
     expect(result).toEqual({
       x: 25,
       y: 50,
-      width: 638,
-      height: 478,
+      width: 640,
+      height: 480,
       fullscreen: true,
     });
   });

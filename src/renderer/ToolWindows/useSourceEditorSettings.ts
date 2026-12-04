@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { GdbSettings } from "../../common/settings-types";
 import { defaultTheme, editorThemes } from "./GdbSourceEditorConfig";
 
-export type SourceEditorSettings = {
+type SourceEditorSettings = {
   theme: string;
   fontSize: number;
   lineHeight: number;

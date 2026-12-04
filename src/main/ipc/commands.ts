@@ -4,8 +4,9 @@
  * @remarks
  * Exported symbols include `handleNotifyMain`, `registerIpcCommandHandlers`. It is responsible for channel registration, payload marshalling, and returning data to renderer callers.
  */
-import { IpcMainEvent, IpcMainInvokeEvent, shell } from "electron";
+import { BrowserWindow, IpcMainEvent, IpcMainInvokeEvent, shell } from "electron";
 import type { NormalizedConnection } from "../../common/connection-types";
+import type { gdbShowSourceInfo } from "../../common/gdb-state-types";
 import {
   DangerousCommandEntry,
   DangerousCommandResponse,
@@ -14,14 +15,16 @@ import {
   NotifyMainRequest,
   NotifyRenderMessage,
 } from "../../common/ipc-contracts";
-import { mapElectronWindowToWinPos } from "../mappers/window-pos-mapper";
+import { sendToAllRenderers } from "../ipc-sender";
 import { setNativeThemeFromAppTheme } from "../theme-support";
 import { disconnectAndResetApplication } from "../utilities/disconnect-helper";
 import { debugLog } from "../utilities/logger";
+import { createSecondaryWindow, loadSecondaryWindow, resolvePreloadPath } from "../window-manager";
 import { onGdbCommand, onGdbControlD } from "./on-gdb-command";
 import { IpcRegistrationContext } from "./types";
 import { formatGeneralError } from "../utilities/html-error-formatter";
 import { GeneralInfoSender } from "../utilities/GeneralInfoSender";
+import { MAIN_WINDOW_LAYOUT_PREFIX } from "../layout-keys";
 export { onGdbCommand } from "./on-gdb-command";
 
 /**
@@ -99,6 +102,54 @@ function doConnection(
 }
 
 const GDB_GUI_PREFIX = "gdb.gui.";
+type TrackedWindowEntry = { window: BrowserWindow; uniqueId?: string; title?: string };
+type PendingPanelMove = { sourceWebContentsId: number; panelTitle: string };
+const pendingPanelMoves = new Map<string, PendingPanelMove>();
+const secondaryWindowPendingClose = new WeakSet<BrowserWindow>();
+
+function getTrackedWindowEntry(
+  context: IpcRegistrationContext,
+  senderWindow: BrowserWindow | undefined,
+): TrackedWindowEntry | undefined {
+  if (!senderWindow) {
+    return undefined;
+  }
+  return context.multiWindowHub?.getWindowEntryByWebContentsId(senderWindow.webContents.id);
+}
+
+function resolveSavedLayoutTitle(
+  context: IpcRegistrationContext,
+  uniqueId: string,
+): string | undefined {
+  const savedTitle = context.appSettings.getSync(`${MAIN_WINDOW_LAYOUT_PREFIX}${uniqueId}.title`);
+  return typeof savedTitle === "string" && savedTitle.trim().length > 0
+    ? savedTitle.trim()
+    : undefined;
+}
+
+function applySavedSecondaryWindowTitle(
+  context: IpcRegistrationContext,
+  event: IpcMainEvent | undefined,
+): void {
+  if (!event) {
+    return;
+  }
+
+  const senderWindow = BrowserWindow.fromWebContents(event.sender) ?? undefined;
+  const trackedWindowInfo = getTrackedWindowEntry(context, senderWindow);
+  const uniqueId = trackedWindowInfo?.uniqueId;
+  if (!senderWindow || !uniqueId || uniqueId === "main" || uniqueId === "devtools") {
+    return;
+  }
+
+  const preferredTitle = trackedWindowInfo?.title ?? resolveSavedLayoutTitle(context, uniqueId);
+  if (!preferredTitle) {
+    return;
+  }
+
+  context.multiWindowHub?.setWindowTitle(uniqueId, preferredTitle);
+}
+
 /**
  * Performs handleConnectSelectedConnection as part of this module's internal workflow.
  *
@@ -156,6 +207,150 @@ function handleCancelConnection(context: IpcRegistrationContext): void {
   disconnectAndResetApplication(mainWindow, gdbInterface);
 }
 
+function createDefaultSecondaryWindowTitle(uniqueId: string): string {
+  return `Secondary Window ${uniqueId}`;
+}
+
+function createAndLoadSecondaryWindow(
+  context: IpcRegistrationContext,
+  uniqueId: string,
+  title: string,
+): { uniqueId: string; window: BrowserWindow } {
+  const window = createSecondaryWindow(
+    resolvePreloadPath(),
+    () => context.multiWindowHub?.saveWindowInfo(null),
+    title,
+  );
+  context.multiWindowHub?.add(window, uniqueId, title);
+  loadSecondaryWindow(window, uniqueId);
+
+  window.on("close", (event) => {
+    const trackedEntry = context.multiWindowHub?.getWindowEntryByWebContentsId(
+      window.webContents.id,
+    );
+    const isSecondaryWindow =
+      trackedEntry && trackedEntry.uniqueId !== "main" && trackedEntry.uniqueId !== "devtools";
+    if (!isSecondaryWindow || context.multiWindowHub?.shouldSkipTransferOnClose(window)) {
+      return;
+    }
+    if (secondaryWindowPendingClose.has(window)) {
+      secondaryWindowPendingClose.delete(window);
+      return;
+    }
+
+    event.preventDefault();
+    secondaryWindowPendingClose.add(window);
+    window.webContents.send(IPC_CHANNELS.mainToRenderer.notifications.render, {
+      command: "secondary-window-closing",
+    });
+  });
+
+  window.once("ready-to-show", () => {
+    window.show();
+  });
+
+  return { uniqueId, window };
+}
+
+function handleNewWindow(
+  msg: Extract<NotifyMainRequest, { command: "newWindow" | "new-window" }>,
+  context: IpcRegistrationContext,
+): void {
+  const uniqueId = Date.now().toString(20);
+  const requestedTitle =
+    typeof msg.data?.title === "string" && msg.data.title.trim().length > 0
+      ? msg.data.title.trim()
+      : undefined;
+  const title = requestedTitle ?? createDefaultSecondaryWindowTitle(uniqueId);
+  createAndLoadSecondaryWindow(context, uniqueId, title);
+}
+
+function handleMovePanelToNewWindow(
+  msg: Extract<NotifyMainRequest, { command: "move-panel-to-new-window" }>,
+  context: IpcRegistrationContext,
+  event?: IpcMainEvent,
+): void {
+  const panelTitle = msg.data.panelTitle.trim();
+  if (panelTitle.length === 0 || !event) {
+    return;
+  }
+
+  const uniqueId = Date.now().toString(20);
+  createAndLoadSecondaryWindow(context, uniqueId, panelTitle);
+  pendingPanelMoves.set(uniqueId, {
+    sourceWebContentsId: event.sender.id,
+    panelTitle,
+  });
+}
+
+function handleMovePanelToWindow(
+  msg: Extract<NotifyMainRequest, { command: "move-panel-to-window" }>,
+  context: IpcRegistrationContext,
+  event?: IpcMainEvent,
+): void {
+  const panelTitle = msg.data.panelTitle.trim();
+  const targetUniqueId = msg.data.targetUniqueId.trim();
+  if (panelTitle.length === 0 || targetUniqueId.length === 0 || !event) {
+    return;
+  }
+
+  const sourceEntry = context.multiWindowHub?.getWindowEntryByWebContentsId(event.sender.id);
+  const targetEntry = context.multiWindowHub?.getWindowEntryByUniqueId(targetUniqueId);
+  if (!sourceEntry || !targetEntry || sourceEntry.uniqueId === targetUniqueId) {
+    return;
+  }
+
+  const sourceIsPendingClose = secondaryWindowPendingClose.has(sourceEntry.window);
+  if (!sourceIsPendingClose) {
+    sendNotifyRenderToWindow(sourceEntry.window, {
+      command: "move-panel-from-window",
+      data: { panelTitle },
+    });
+  }
+  sendNotifyRenderToWindow(targetEntry.window, {
+    command: "move-panel-to-window",
+    data: { panelTitle },
+  });
+  refreshDebuggerDataAfterPanelMove(context);
+}
+
+function sendNotifyRenderToWindow(
+  window: BrowserWindow | undefined,
+  payload: NotifyRenderMessage,
+): void {
+  if (!window || (typeof window.isDestroyed === "function" && window.isDestroyed())) {
+    return;
+  }
+  window.webContents.send(IPC_CHANNELS.mainToRenderer.notifications.render, payload);
+}
+
+function refreshDebuggerDataAfterPanelMove(context: IpcRegistrationContext): void {
+  const gdbDB = context.getGdbInterface().gdbDB;
+  gdbDB.allDataUpdateUI();
+
+  const stackFrames = Array.isArray(gdbDB.stackFrames) ? gdbDB.stackFrames : [];
+  const activeFrame = stackFrames.find((frame) => frame.active) ?? stackFrames[0];
+  if (!activeFrame) {
+    return;
+  }
+
+  const fileName = (activeFrame.fullName || activeFrame.file || "").trim();
+  const line = (activeFrame.line || "").trim();
+  if (!fileName || !line) {
+    return;
+  }
+
+  void gdbDB
+    .getSourceFileContents(fileName)
+    .then((contents) => {
+      const sourceInfo: gdbShowSourceInfo = { fileName, line, contents };
+      sendToAllRenderers(IPC_CHANNELS.mainToRenderer.debuggerData.sourceFile, sourceInfo);
+    })
+    .catch((error: unknown) => {
+      debugLog(`Failed to refresh source data after panel move: ${String(error)}`);
+    });
+}
+
 type SaveSettingsRequest = Extract<
   NotifyMainRequest,
   {
@@ -183,68 +378,117 @@ type SaveSettingsRequest = Extract<
  * @returns The computed result produced by this operation.
  */
 
-function handleSaveSettings(msg: SaveSettingsRequest, context: IpcRegistrationContext): void {
-  const mainWindow = context.getMainWindow();
+type SaveSettingsData<K extends SaveSettingsRequest["command"]> = Extract<
+  SaveSettingsRequest,
+  { command: K }
+>["data"];
 
-  switch (msg.command) {
-    case "save-connections":
-      context.appSettings.setSync("gdb.connections", msg.data.connections as never);
-      break;
-    case "save-last-used-connection":
-      context.appSettings.setSync("gdb.lastUsedConnection", msg.data as never);
-      break;
-    case "save-app-show-debug-info":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}showDebugInfo`, msg.data as never);
-      break;
-    case "save-auto-symbol-loading":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}disableAutoSymbolLoading`, msg.data as never);
-      break;
-    case "save-sections-view-options":
-      context.appSettings.setSync(
-        `${GDB_GUI_PREFIX}sectionsView.showEmptySpace`,
-        msg.data.showEmptySpace as never,
-      );
-      context.appSettings.setSync(
-        `${GDB_GUI_PREFIX}sectionsView.showLegend`,
-        msg.data.showLegend as never,
-      );
-      break;
-    case "save-app-theme":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}applicationTheme`, msg.data as never);
-      setNativeThemeFromAppTheme(msg.data);
-      break;
-    case "save-cmd-history":
-      context.appSettings.setSync("gdb.command.history", msg.data as never);
-      break;
-    case "save-source-viewer-theme":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}sourceViewerTheme`, msg.data as never);
-      break;
-    case "save-source-viewer-font-size":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}sourceViewerFontSize`, msg.data as never);
-      break;
-    case "save-source-viewer-font-name":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}sourceViewerFontName`, msg.data as never);
-      break;
-    case "save-dock-layout":
-      context.appSettings.setSync(`${GDB_GUI_PREFIX}dockLayout`, msg.data as never);
-      context.appSettings.setSync(
-        `${GDB_GUI_PREFIX}windowSize`,
-        mapElectronWindowToWinPos(mainWindow),
-      );
-      break;
-    case "save-grid-columns":
-      context.appSettings.setSync(
-        `${GDB_GUI_PREFIX}gridColumns.${msg.data.gridName}`,
-        msg.data.columns as never,
-      );
-      break;
-    case "reset-grid-columns":
-      if (msg.data) {
-        context.appSettings.unsetSync(`${GDB_GUI_PREFIX}gridColumns.${msg.data}`);
-      } else {
-        context.appSettings.unsetSync(`${GDB_GUI_PREFIX}gridColumns`);
-      }
-      break;
+type SaveSettingsHandler<K extends SaveSettingsRequest["command"]> = (
+  data: SaveSettingsData<K>,
+  context: IpcRegistrationContext,
+  event?: IpcMainEvent,
+) => void;
+
+const saveSettingsHandlers: {
+  [K in SaveSettingsRequest["command"]]: SaveSettingsHandler<K>;
+} = {
+  "save-connections": (data, context) => {
+    context.appSettings.setSync("gdb.connections", data.connections as never);
+  },
+  "save-last-used-connection": (data, context) => {
+    context.appSettings.setSync("gdb.lastUsedConnection", data as never);
+  },
+  "save-app-show-debug-info": (data, context) => {
+    context.appSettings.setSync(`${GDB_GUI_PREFIX}showDebugInfo`, data as never);
+  },
+  "save-auto-symbol-loading": (data, context) => {
+    context.appSettings.setSync(`${GDB_GUI_PREFIX}disableAutoSymbolLoading`, data as never);
+  },
+  "save-sections-view-options": (data, context) => {
+    context.appSettings.setSync(
+      `${GDB_GUI_PREFIX}sectionsView.showEmptySpace`,
+      data.showEmptySpace as never,
+    );
+    context.appSettings.setSync(
+      `${GDB_GUI_PREFIX}sectionsView.showLegend`,
+      data.showLegend as never,
+    );
+  },
+  "save-app-theme": (data, context) => {
+    context.appSettings.setSync(`${GDB_GUI_PREFIX}applicationTheme`, data as never);
+    setNativeThemeFromAppTheme(data);
+  },
+  "save-cmd-history": (data, context) => {
+    context.appSettings.setSync("gdb.command.history", data as never);
+  },
+  "save-source-viewer-theme": (data, context) => {
+    context.appSettings.setSync(`${GDB_GUI_PREFIX}sourceViewerTheme`, data as never);
+  },
+  "save-source-viewer-font-size": (data, context) => {
+    context.appSettings.setSync(`${GDB_GUI_PREFIX}sourceViewerFontSize`, data as never);
+  },
+  "save-source-viewer-font-name": (data, context) => {
+    context.appSettings.setSync(`${GDB_GUI_PREFIX}sourceViewerFontName`, data as never);
+  },
+  "save-dock-layout": (data, context, event) => {
+    const payload = (data ?? {}) as {
+      windowName?: string;
+      layout?: unknown;
+      sizeAndPosition?: unknown;
+    };
+    const layoutValue = payload.layout !== undefined ? payload.layout : (data as unknown);
+    const senderWindow = event
+      ? (BrowserWindow.fromWebContents(event.sender) ?? undefined)
+      : undefined;
+    const trackedWindowInfo = getTrackedWindowEntry(context, senderWindow);
+    const layoutKey = trackedWindowInfo?.uniqueId ?? payload.windowName ?? "main";
+    const layoutRoot = `${MAIN_WINDOW_LAYOUT_PREFIX}${layoutKey}`;
+
+    if (layoutValue !== undefined) {
+      context.appSettings.setSync(`${layoutRoot}.dockLayout`, layoutValue as never);
+    }
+
+    if (payload.windowName && trackedWindowInfo?.uniqueId && payload.windowName !== layoutKey) {
+      context.appSettings.unsetSync(`${MAIN_WINDOW_LAYOUT_PREFIX}${payload.windowName}`);
+    }
+
+    const targetWindow = senderWindow ?? context.getMainWindow();
+    if (
+      !targetWindow ||
+      (typeof targetWindow.isDestroyed === "function" && targetWindow.isDestroyed())
+    ) {
+      return;
+    }
+
+    context.appSettings.setSync(`${layoutRoot}.windowSize`, {
+      ...targetWindow.getBounds(),
+      fullscreen: targetWindow.fullScreen,
+    } as never);
+    context.multiWindowHub?.saveWindowInfo(data as never);
+  },
+  "save-grid-columns": (data, context) => {
+    context.appSettings.setSync(
+      `${GDB_GUI_PREFIX}gridColumns.${data.gridName}`,
+      data.columns as never,
+    );
+  },
+  "reset-grid-columns": (data, context) => {
+    if (data) {
+      context.appSettings.unsetSync(`${GDB_GUI_PREFIX}gridColumns.${data}`);
+    } else {
+      context.appSettings.unsetSync(`${GDB_GUI_PREFIX}gridColumns`);
+    }
+  },
+};
+
+function handleSaveSettings(
+  msg: SaveSettingsRequest,
+  context: IpcRegistrationContext,
+  event?: IpcMainEvent,
+): void {
+  const handler = saveSettingsHandlers[msg.command];
+  if (handler) {
+    handler(msg.data as never, context, event);
   }
 }
 
@@ -264,13 +508,27 @@ function handleSaveSettings(msg: SaveSettingsRequest, context: IpcRegistrationCo
  * @param context - context parameter.
  * @returns The computed result produced by this operation.
  */
-export function handleNotifyMain(msg: NotifyMainRequest, context: IpcRegistrationContext): void {
+export function handleNotifyMain(
+  msg: NotifyMainRequest,
+  context: IpcRegistrationContext,
+  event?: IpcMainEvent,
+): void {
   switch (msg?.command) {
     case "connect-selected-connection":
       handleConnectSelectedConnection(msg, context);
       break;
     case "cancel-connection":
       handleCancelConnection(context);
+      break;
+    case "newWindow":
+    case "new-window":
+      handleNewWindow(msg, context);
+      break;
+    case "move-panel-to-new-window":
+      handleMovePanelToNewWindow(msg, context, event);
+      break;
+    case "move-panel-to-window":
+      handleMovePanelToWindow(msg, context, event);
       break;
     case "command-entry":
       sendNotifyRender(context, { command: "command-entry" });
@@ -287,8 +545,35 @@ export function handleNotifyMain(msg: NotifyMainRequest, context: IpcRegistratio
       debugLog("Notifying GDB Interface that rendering is complete.");
       sendNotifyRender(context, { command: "command-entry" });
       break;
+    case "secondary-window-loaded":
+      debugLog("Secondary window has loaded.");
+      applySavedSecondaryWindowTitle(context, event);
+      if (event) {
+        const senderWindow = BrowserWindow.fromWebContents(event.sender) ?? undefined;
+        const trackedTargetEntry = getTrackedWindowEntry(context, senderWindow);
+        const targetUniqueId = trackedTargetEntry?.uniqueId;
+        if (targetUniqueId) {
+          const pendingMove = pendingPanelMoves.get(targetUniqueId);
+          if (pendingMove) {
+            const sourceEntry = context.multiWindowHub?.getWindowEntryByWebContentsId(
+              pendingMove.sourceWebContentsId,
+            );
+            sendNotifyRenderToWindow(sourceEntry?.window, {
+              command: "move-panel-from-window",
+              data: { panelTitle: pendingMove.panelTitle },
+            });
+            sendNotifyRenderToWindow(senderWindow, {
+              command: "move-panel-to-window",
+              data: { panelTitle: pendingMove.panelTitle },
+            });
+            pendingPanelMoves.delete(targetUniqueId);
+          }
+        }
+      }
+      refreshDebuggerDataAfterPanelMove(context);
+      break;
     default:
-      handleSaveSettings(msg, context);
+      handleSaveSettings(msg, context, event);
       break;
   }
 }
@@ -356,8 +641,8 @@ function saveDangerousCommandDefault(
 export function registerIpcCommandHandlers(context: IpcRegistrationContext): void {
   context.ipcMain.on(
     IPC_CHANNELS.rendererToMain.commands.app.notify,
-    (_event: IpcMainEvent, msg: NotifyMainRequest) => {
-      handleNotifyMain(msg, context);
+    (event: IpcMainEvent, msg: NotifyMainRequest) => {
+      handleNotifyMain(msg, context, event);
     },
   );
 

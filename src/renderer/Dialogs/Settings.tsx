@@ -24,9 +24,7 @@ import { editorThemes } from "../ToolWindows/GdbSourceWindow";
 import "./Settings.css";
 
 /** Props for settings dialog (currently unused) */
-export interface SettingsProps {
-  center?: boolean;
-}
+type SettingsProps = Record<string, never>;
 
 /** Available application themes */
 const themes = ["Light", "Dark", "Auto"];
@@ -411,5 +409,4 @@ const Settings = forwardRef<SettingsHandle, SettingsProps>((_props, ref): JSX.El
 });
 
 Settings.displayName = "Settings";
-export { Settings };
 export default Settings;

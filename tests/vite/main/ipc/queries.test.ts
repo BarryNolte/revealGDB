@@ -24,6 +24,11 @@ vi.mock("../../../../src/main/utilities/wsl-utilities", () => ({
   },
 }));
 
+vi.mock("../../../../src/main/ipc-sender", () => ({
+  sendToAllRenderers: vi.fn(),
+  sendToRenderer: vi.fn(),
+}));
+
 describe("registerIpcQueryHandlers", () => {
   it("registers app, environment, and debugger query channels", () => {
     const { context, ipcMain } = createIpcRegistrationHarness({
@@ -222,7 +227,7 @@ describe("registerIpcQueryHandlers", () => {
 
   it("showSourceAt handler reads file, pushes via sourceFile channel, and returns result", async () => {
     const getSourceFileContents = vi.fn().mockResolvedValue("int main() {}");
-    const { context, ipcMain, send } = createIpcRegistrationHarness({
+    const { context, ipcMain } = createIpcRegistrationHarness({
       gdbInterface: { gdbDB: { getSourceFileContents } },
     });
 
@@ -236,11 +241,16 @@ describe("registerIpcQueryHandlers", () => {
 
     expect(getSourceFileContents).toHaveBeenCalledWith("/src/main.c");
     expect(result).toEqual({ fileName: "/src/main.c", line: "10", contents: "int main() {}" });
-    expect(send).toHaveBeenCalledWith(IPC_CHANNELS.mainToRenderer.debuggerData.sourceFile, {
-      fileName: "/src/main.c",
-      line: "10",
-      contents: "int main() {}",
-    });
+
+    const { sendToAllRenderers } = await vi.importMock("../../../../src/main/ipc-sender");
+    expect(sendToAllRenderers).toHaveBeenCalledWith(
+      IPC_CHANNELS.mainToRenderer.debuggerData.sourceFile,
+      {
+        fileName: "/src/main.c",
+        line: "10",
+        contents: "int main() {}",
+      },
+    );
   });
 
   it("getSettings handler throws after exhausting all retries", async () => {

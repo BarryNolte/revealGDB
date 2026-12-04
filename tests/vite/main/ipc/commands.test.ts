@@ -26,6 +26,30 @@ const gissMocks = vi.hoisted(() => ({
   sendOutput: vi.fn(),
 }));
 
+const windowManagerMocks = vi.hoisted(() => {
+  const once = vi.fn();
+  const on = vi.fn();
+  const show = vi.fn();
+  const webContentsSend = vi.fn();
+  const window = {
+    once,
+    on,
+    show,
+    webContents: { id: 1001, send: webContentsSend },
+    isDestroyed: vi.fn(() => false),
+  } as never;
+  return {
+    createSecondaryWindow: vi.fn(() => window),
+    loadSecondaryWindow: vi.fn(),
+    resolvePreloadPath: vi.fn(() => "mock-preload-path"),
+    window,
+    once,
+    on,
+    show,
+    webContentsSend,
+  };
+});
+
 vi.mock("../../../../src/main/utilities/GeneralInfoSender", () => ({
   GeneralInfoSender: {
     instance: gissMocks,
@@ -41,6 +65,12 @@ vi.mock("../../../../src/main/utilities/wsl-utilities", () => ({
     getWslDistributions: vi.fn(() => [{ name: "Ubuntu", state: "Running", version: "2" }]),
     getWslSerialPorts: vi.fn(() => ["ttyS0", "ttyUSB0"]),
   },
+}));
+
+vi.mock("../../../../src/main/window-manager", () => ({
+  createSecondaryWindow: windowManagerMocks.createSecondaryWindow,
+  loadSecondaryWindow: windowManagerMocks.loadSecondaryWindow,
+  resolvePreloadPath: windowManagerMocks.resolvePreloadPath,
 }));
 
 import { screen, shell } from "electron";
@@ -137,6 +167,23 @@ describe("handleNotifyMain", () => {
     });
   });
 
+  it("persists secondary dock layouts using the sender window name", () => {
+    const { context, appSettings } = createIpcRegistrationHarness();
+
+    handleNotifyMain(
+      {
+        command: "save-dock-layout",
+        data: { windowName: "Memory View", layout: { root: "empty" } },
+      },
+      context,
+    );
+
+    expect(appSettings.setSync).toHaveBeenCalledWith(
+      "gdb.gui.layouts.Memory View.dockLayout",
+      { root: "empty" },
+    );
+  });
+
   it("handles valid selected connection payloads by connecting and notifying success", () => {
     const { context, gdbInterface, send } = createIpcRegistrationHarness({
       isSelectedConnection: ((value: unknown) => {
@@ -220,16 +267,39 @@ describe("handleNotifyMain", () => {
     );
     handleNotifyMain({ command: "reset-grid-columns" } as NotifyMainRequest, context);
 
-    expect(appSettings.setSync).toHaveBeenCalledWith("gdb.gui.dockLayout", { nodes: [] });
+    expect(appSettings.setSync).toHaveBeenCalledWith("gdb.gui.layouts.main.dockLayout", {
+      nodes: [],
+    });
     expect(appSettings.setSync).toHaveBeenCalledWith(
-      "gdb.gui.windowSize",
-      expect.objectContaining({ x: 100, y: 200, width: 798, height: 598, fullscreen: false }),
+      "gdb.gui.layouts.main.windowSize",
+      expect.objectContaining({ x: 100, y: 200, width: 800, height: 600, fullscreen: false }),
     );
     expect(appSettings.setSync).toHaveBeenCalledWith("gdb.gui.gridColumns.locals", [
       { field: "name", visible: true },
     ]);
     expect(appSettings.unsetSync).toHaveBeenCalledWith("gdb.gui.gridColumns.locals");
     expect(appSettings.unsetSync).toHaveBeenCalledWith("gdb.gui.gridColumns");
+  });
+
+  it("persists dock layout without window bounds when the main window is destroyed", () => {
+    const { context, appSettings } = createIpcRegistrationHarness({
+      mainWindow: {
+        isDestroyed: vi.fn(() => true),
+      },
+    });
+    const saveWindowInfo = vi.fn();
+    context.multiWindowHub = { saveWindowInfo } as never;
+
+    handleNotifyMain({ command: "save-dock-layout", data: { nodes: [] } }, context);
+
+    expect(appSettings.setSync).toHaveBeenCalledWith("gdb.gui.layouts.main.dockLayout", {
+      nodes: [],
+    });
+    const wroteMainWindowSize = appSettings.setSync.mock.calls.some(
+      ([key]) => key === "gdb.gui.layouts.main.windowSize",
+    );
+    expect(wroteMainWindowSize).toBe(false);
+    expect(saveWindowInfo).not.toHaveBeenCalled();
   });
 
   it("handles command-entry and renderStart without throwing", () => {
@@ -240,6 +310,105 @@ describe("handleNotifyMain", () => {
 
     expect(send).toHaveBeenCalledWith(IPC_CHANNELS.mainToRenderer.notifications.render, {
       command: "command-entry",
+    });
+  });
+
+  it("handles newWindow by creating and showing a BrowserWindow", () => {
+    const { context } = createIpcRegistrationHarness();
+    const dateNowSpy = vi.spyOn(Date, "now").mockReturnValue(1000);
+
+    handleNotifyMain({ command: "newWindow" }, context);
+
+    expect(windowManagerMocks.resolvePreloadPath).toHaveBeenCalledTimes(1);
+    expect(windowManagerMocks.createSecondaryWindow).toHaveBeenCalledWith(
+      "mock-preload-path",
+      expect.any(Function),
+      "Secondary Window 2a0",
+    );
+    expect(windowManagerMocks.loadSecondaryWindow).toHaveBeenCalledWith(
+      windowManagerMocks.window,
+      "2a0",
+    );
+    expect(windowManagerMocks.once).toHaveBeenCalledWith("ready-to-show", expect.any(Function));
+
+    const readyToShowHandler = windowManagerMocks.once.mock.calls[0]?.[1] as (() => void) | undefined;
+    readyToShowHandler?.();
+    expect(windowManagerMocks.show).toHaveBeenCalledTimes(1);
+    dateNowSpy.mockRestore();
+  });
+
+  it("handles new-window payload title by passing title to creation", () => {
+    const { context } = createIpcRegistrationHarness();
+    const dateNowSpy = vi.spyOn(Date, "now").mockReturnValue(2000);
+
+    handleNotifyMain({ command: "new-window", data: { title: "Memory View" } }, context);
+
+    expect(windowManagerMocks.createSecondaryWindow).toHaveBeenCalledWith(
+      "mock-preload-path",
+      expect.any(Function),
+      "Memory View",
+    );
+    dateNowSpy.mockRestore();
+  });
+
+  it("skips move-panel-from-window when the source secondary window is closing", () => {
+    const { context } = createIpcRegistrationHarness();
+    const closePreventDefault = vi.fn();
+    const sourceSend = vi.fn();
+    const targetSend = vi.fn();
+    const sourceWindow = {
+      once: vi.fn(),
+      on: vi.fn(),
+      show: vi.fn(),
+      webContents: { id: 2001, send: sourceSend },
+      isDestroyed: vi.fn(() => false),
+    };
+    const targetWindow = {
+      webContents: { id: 1, send: targetSend },
+      isDestroyed: vi.fn(() => false),
+    };
+    const getWindowEntryByWebContentsId = vi.fn((webContentsId: number) => {
+      if (webContentsId === 2001) {
+        return { uniqueId: "secondary-1", window: sourceWindow };
+      }
+      return undefined;
+    });
+
+    context.multiWindowHub = {
+      add: vi.fn(),
+      shouldSkipTransferOnClose: vi.fn(() => false),
+      getWindowEntryByWebContentsId,
+      getWindowEntryByUniqueId: vi.fn((uniqueId: string) =>
+        uniqueId === "main" ? { uniqueId: "main", window: targetWindow } : undefined,
+      ),
+    } as never;
+
+    windowManagerMocks.createSecondaryWindow.mockReturnValueOnce(sourceWindow as never);
+    handleNotifyMain({ command: "newWindow" }, context);
+
+    const closeHandler = sourceWindow.on.mock.calls.find((call) => call[0] === "close")?.[1] as
+      | ((event: { preventDefault: () => void }) => void)
+      | undefined;
+    expect(closeHandler).toBeDefined();
+    closeHandler?.({ preventDefault: closePreventDefault });
+
+    handleNotifyMain(
+      {
+        command: "move-panel-to-window",
+        data: { panelTitle: "Memory", targetUniqueId: "main" },
+      },
+      context,
+      { sender: { id: 2001 } } as never,
+    );
+
+    expect(closePreventDefault).toHaveBeenCalledTimes(1);
+    expect(targetSend).toHaveBeenCalledWith(IPC_CHANNELS.mainToRenderer.notifications.render, {
+      command: "move-panel-to-window",
+      data: { panelTitle: "Memory" },
+    });
+    expect(sourceSend).not.toHaveBeenCalledWith(IPC_CHANNELS.mainToRenderer.notifications.render, {
+      command: "move-panel-from-window",
+      data: { panelTitle: "Memory" },
     });
   });
 
