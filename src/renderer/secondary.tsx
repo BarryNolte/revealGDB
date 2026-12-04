@@ -15,7 +15,11 @@ import { SAVE_DOCK_LAYOUT } from "./utilities/renderer-events";
 import { installPanelTabContextMenu } from "./utilities/panel-tab-context-menu";
 import { DockMenuConnector } from "./utilities/DockMenuConnector";
 import { dockMenuConnector, setDockMenuConnector } from "./utilities/dock-menu-state";
-import { handleMovePanelFromWindow, handleMovePanelToWindow } from "./utilities/panel-transfer";
+import {
+  getContainedPanelTitles,
+  handleMovePanelFromWindow,
+  handleMovePanelToWindow,
+} from "./utilities/panel-transfer";
 import { ToolWindowsHostErrorBoundary } from "./Errors/ToolWindowsHostErrorBoundary";
 import { ToolWindowErrorBoundary } from "./Errors/ToolWindowErrorBoundary";
 import { AppTheme, applyTheme } from "./theme-manager";
@@ -38,7 +42,6 @@ import iconLocal from "./icons/icons8-local-48.png?asset";
 import iconSrc from "./icons/icons8-source-code-48.png?asset";
 import iconStack from "./icons/icons8-stack-48.png?asset";
 import iconThread from "./icons/icons8-thread-48.png?asset";
-//import { NotifyRenderMessage } from "../common/ipc-contracts";
 
 // Register Syncfusion component license
 // Required for Syncfusion UI components (Grid, Docking, Dialog, etc.)
@@ -294,9 +297,7 @@ function handleResize() {
 }
 
 function moveAllPanelsToMainWindow(): void {
-  const panelTitles = [
-    ...new Set((dockMenuConnector?.getPanelList() ?? []).map((info) => info.displayName)),
-  ];
+  const panelTitles = getContainedPanelTitles(dockMenuConnector?.getPanelList() ?? []);
 
   if (panelTitles.length === 0) {
     setTimeout(() => window.close(), 0);

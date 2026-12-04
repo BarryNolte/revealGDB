@@ -12,7 +12,7 @@ export enum ValueType {
 /**
  * Validation result struct
  */
-export interface ValidationResult {
+interface ValidationResult {
   isValid: boolean;
   valueType: ValueType | null;
   hexValue: string | null;

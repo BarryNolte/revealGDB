@@ -12,7 +12,7 @@ import { SAVE_DOCK_LAYOUT, TOGGLE_WINDOW, UPDATE_WINDOW_LIST } from "./renderer-
 /**
  * Metadata for a dockable panel/window.
  */
-export type DockPanelInfo = {
+type DockPanelInfo = {
   /** HTML element ID */
   id: string;
   /** Name shown in UI (toolbar, menu) */
@@ -149,17 +149,17 @@ export class DockMenuConnector {
   public getPanelByDisplayName(dn: string): PanelContainer {
     const panel = this.ensurePanelInitialized(dn);
     if (!panel) {
-      throw new Error(`Panel '${dn}' is not registered or not initialized`);
+      throw new Error(`Panel '${dn}' is not initialized`);
     }
     return panel;
   }
 
-  public ensurePanelDockedInRoot(displayName: string): void {
-    const panel = this.getPanelByDisplayName(displayName);
-    if (!panel.tabPage) {
-      this.dockManager.dockFill(this.dockManager.context.model.documentManagerNode, panel);
-    }
-  }
+  // private ensurePanelDockedInRoot(displayName: string): void {
+  //   const panel = this.getPanelByDisplayName(displayName);
+  //   if (!panel.tabPage) {
+  //     this.dockManager.dockFill(this.dockManager.context.model.documentManagerNode, panel);
+  //   }
+  // }
 
   public hidePanel(displayName: string): void {
     const di = this.getDockPanelInfoByDisplayName(displayName);

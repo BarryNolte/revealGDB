@@ -2,11 +2,16 @@
  * Application settings service for the main process.
  *
  * @remarks
- * Keeps an in-memory cache loaded at startup so reads avoid repeated disk access.
+ * Implements persistent configuration storage with in-memory caching to avoid repeated disk access.
+ * Uses electron-settings with dot notation support for hierarchical keys (e.g., "gdb.gui.theme").
+ * All settings are stored in the user's data directory as a prettified JSON file.
+ *
+ * @module main/app-settings
  */
 import { app } from "electron";
 import ElectronStore from "electron-store";
 
+/** @internal */
 type StoreInstance = {
   store: SettingsObject;
   set: (key: string, value: unknown) => void;
@@ -14,6 +19,7 @@ type StoreInstance = {
   path: string;
 };
 
+/** @internal */
 type StoreConstructor = new (options?: Record<string, unknown>) => StoreInstance;
 const Store = ElectronStore as unknown as StoreConstructor;
 
@@ -21,17 +27,52 @@ if (typeof Store !== "function") {
   throw new Error("electron-store did not expose a valid constructor at runtime.");
 }
 
+/** @internal */
 type SettingsObject = Record<string, unknown>;
 
+/**
+ * Settings store interface for consistent configuration access.
+ *
+ * @public
+ */
 export type AppSettingsLike = {
+  /** Initializes the settings store (loads from disk) */
   initialize: () => void;
+  /**
+   * Gets a setting value by key (supports dot notation)
+   * @param key - Setting key (e.g., "gdb.gui.theme")
+   * @returns The setting value, or undefined if not found
+   */
   getSync: (key: string) => unknown;
+  /**
+   * Sets a setting value by key (supports dot notation)
+   * @param key - Setting key (e.g., "gdb.gui.theme")
+   * @param value - Value to store
+   */
   setSync: (key: string, value: unknown) => void;
+  /**
+   * Removes a setting by key (supports dot notation)
+   * @param key - Setting key to remove
+   */
   unsetSync: (key: string) => void;
+  /**
+   * Checks if a setting exists (supports dot notation)
+   * @param key - Setting key to check
+   * @returns True if the setting exists
+   */
   hasSync: (key: string) => boolean;
+  /** Gets the file path where settings are persisted */
   file: () => string;
 };
 
+/**
+ * Application settings store implementation.
+ *
+ * @remarks
+ * Provides persistent configuration with in-memory caching and electron-settings integration.
+ *
+ * @internal
+ */
 class AppSettingsStore implements AppSettingsLike {
   private store: StoreInstance | null = null;
   private cache: SettingsObject = {};

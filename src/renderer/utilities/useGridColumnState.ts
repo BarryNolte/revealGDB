@@ -12,7 +12,7 @@ import { RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { GridColumnState, GridColumnsSettings, GridName } from "../../common/grid-column-types";
 import type { GdbSettings } from "../../common/settings-types";
 
-export type UseGridColumnStateResult = {
+type UseGridColumnStateResult = {
   /** Saved column states, or undefined if not yet loaded or no saved state. */
   savedColumns: GridColumnState[] | undefined;
   /** Whether the saved state has been loaded (even if no saved state exists). */

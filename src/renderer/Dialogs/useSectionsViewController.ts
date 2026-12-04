@@ -10,7 +10,7 @@ import type { SectionsViewOptions } from "../../common/ipc-data-types";
 
 const DEFAULT_OPTIONS: SectionsViewOptions = { showEmptySpace: false, showLegend: false };
 
-export type SectionsViewControllerState = {
+type SectionsViewControllerState = {
   visible: boolean;
   symbolFiles: gdbSymbolFiles | null;
   options: SectionsViewOptions;

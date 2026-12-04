@@ -15,7 +15,6 @@ import {
   useToolbarController,
 } from "./useToolbarController";
 
-export type { RevealToolbarProps };
 /**
  * Performs buildControlItems as part of this module's internal workflow.
  *

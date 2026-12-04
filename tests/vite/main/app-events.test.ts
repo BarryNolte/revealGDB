@@ -15,10 +15,23 @@ import { IPC_CHANNELS } from "../../../src/common/ipc-contracts";
 import { registerAppEvents } from "../../../src/main/app-events";
 import { createEventEmitterHarness } from "../../helpers/event-emitter-test-harness";
 import { createMockBrowserWindow } from "../../helpers/ipc-test-harness";
+import { BrowserWindow } from "electron";
+
+vi.mock("electron", async () => {
+  const actual = await vi.importActual("electron");
+  return {
+    ...actual,
+    BrowserWindow: {
+      ...actual.BrowserWindow,
+      getAllWindows: vi.fn(() => []),
+    },
+  };
+});
 
 describe("registerAppEvents", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([]);
   });
 
   it("sends theme-changed render notification when app resigns active", () => {
@@ -74,6 +87,8 @@ describe("registerAppEvents", () => {
     const mainWindow = createMockBrowserWindow({
       isDestroyed: vi.fn().mockReturnValue(false),
     } as never);
+
+    vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mainWindow] as never);
 
     registerAppEvents(
       appInstance as never,

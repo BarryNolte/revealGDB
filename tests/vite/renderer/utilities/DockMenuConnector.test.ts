@@ -120,7 +120,7 @@ describe("DockMenuConnector", () => {
     expect(connector.getDockPanelInfoByDisplayName("Locals")?.description).toBe("Local variables");
     expect(connector.isVisible("Locals")).toBe(true);
     expect(() => connector.getPanelByDisplayName("Missing")).toThrow(
-      "Panel 'Missing' is not registered or not initialized",
+      "Panel 'Missing' is not initialized",
     );
   });
 

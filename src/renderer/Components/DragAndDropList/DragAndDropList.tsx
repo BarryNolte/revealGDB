@@ -11,7 +11,7 @@ import "./DragAndDropList.css";
 
 export type DragAndDropListItem = string | { id: string; text: string };
 
-export type DragAndDropListProps = {
+type DragAndDropListProps = {
   id?: string;
   items: DragAndDropListItem[];
   onReorder?: (items: DragAndDropListItem[]) => void;

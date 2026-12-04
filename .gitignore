@@ -8,8 +8,11 @@ dist_electron/
 .eslintcache
 out/**
 bundle-report.html
-test-results/.last-run.json
+test-results
 coverage/
 .nyc_output/
 .fallow/
+debug-targets/build
+reports/startup-benchmark
+reports/function-benchmark
 

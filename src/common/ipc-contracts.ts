@@ -1,13 +1,23 @@
 /**
- * Implements ipc contracts for revealGDB runtime behavior.
+ * IPC contract definitions and channel mappings for revealGDB main-renderer communication.
  *
  * @remarks
- * Exported symbols include `IPC_CHANNELS`, `NotifyRenderCommand`, `NotifyRenderMessage`, `NotifyMainCommand`, `NotifyMainRequest`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * This module defines the complete set of inter-process communication channels and message types.
+ * Exported symbols include {@link IPC_CHANNELS}, {@link NotifyRenderCommand}, {@link NotifyRenderMessage},
+ * {@link NotifyMainCommand}, and {@link NotifyMainRequest}. These contracts ensure type-safe
+ * communication between the main and renderer processes. Keep this module focused on one cohesive
+ * concern to reduce cross-layer coupling.
+ *
+ * @module common/ipc-contracts
  */
 import type { NormalizedConnection } from "./connection-types";
 import type { GridColumnState, GridName } from "./grid-column-types";
 import type { SectionsViewOptions } from "./ipc-data-types";
 
+/**
+ * Channel group for main-to-renderer console output streams.
+ * @internal
+ */
 const MAIN_TO_RENDERER_CHANNEL_GROUPS = {
   console: {
     message: "console-message",
@@ -35,6 +45,10 @@ const MAIN_TO_RENDERER_CHANNEL_GROUPS = {
   },
 } as const;
 
+/**
+ * Channel group for renderer-to-main query and command channels.
+ * @internal
+ */
 const RENDERER_TO_MAIN_CHANNEL_GROUPS = {
   queries: {
     app: {
@@ -111,13 +125,38 @@ export const IPC_CHANNELS = {
   },
 } as const;
 
+/**
+ * Debugger command for selecting a specific stack frame by level.
+ *
+ * @remarks
+ * This command is sent from the renderer to request focus on a specific stack frame.
+ *
+ * @public
+ */
 export type DebuggerSelectStackFrameCommand = {
   kind: "select-stack-frame";
   frameLevel: string;
 };
 
+/**
+ * Debugger command union type.
+ *
+ * @remarks
+ * Commands sent from renderer to main process to control GDB execution.
+ * Can be a string command or a structured command object.
+ *
+ * @public
+ */
 export type DebuggerCommand = string | DebuggerSelectStackFrameCommand;
 
+/**
+ * Valid notification commands sent from main to renderer.
+ *
+ * @remarks
+ * These commands trigger UI state changes and dialog displays in the renderer process.
+ *
+ * @public
+ */
 export type NotifyRenderCommand =
   | "theme-changed"
   | "connection-started"
@@ -135,12 +174,28 @@ export type NotifyRenderCommand =
   | "move-panel-to-window"
   | "move-panel-from-window";
 
+/**
+ * Payload for main-to-renderer notifications.
+ *
+ * @remarks
+ * Contains the command and optional associated data for the renderer to process.
+ *
+ * @public
+ */
 export type NotifyRenderMessage = {
   command: NotifyRenderCommand;
   data?: unknown;
 };
 
-/** @public */
+/**
+ * Valid notification commands sent from renderer to main.
+ *
+ * @remarks
+ * These commands instruct the main process to perform operations like opening dialogs,
+ * connecting to debuggers, or managing windows.
+ *
+ * @public
+ */
 export type NotifyMainCommand =
   | "connect-selected-connection"
   | "cancel-connection"

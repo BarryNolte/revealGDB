@@ -19,12 +19,14 @@ import { RegistersResultStrategy } from "../../../../../src/main/mi-interface/mi
 import { StackResultStrategy } from "../../../../../src/main/mi-interface/mi-result-strategies/stack-result-strategy";
 import { ThreadsResultStrategy } from "../../../../../src/main/mi-interface/mi-result-strategies/threads-result-strategy";
 
-const { mockWebContentsSend } = vi.hoisted(() => ({
+const { mockWebContentsSend, mockSendToAllRenderers } = vi.hoisted(() => ({
   mockWebContentsSend: vi.fn(),
+  mockSendToAllRenderers: vi.fn(),
 }));
 
 vi.mock("../../../../../src/main/ipc-sender", () => ({
   sendToRenderer: mockWebContentsSend,
+  sendToAllRenderers: mockSendToAllRenderers,
 }));
 
 describe("MI result strategies", () => {
@@ -44,7 +46,7 @@ describe("MI result strategies", () => {
 
     expect(strategy.canHandle("asm_insns")).toBe(true);
     expect(handled).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith(
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith(
       "data-disasm",
       expect.arrayContaining([
         expect.objectContaining({
@@ -64,7 +66,7 @@ describe("MI result strategies", () => {
 
     expect(strategy.canHandle("memory")).toBe(true);
     expect(handled).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith(
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith(
       "data-memory",
       expect.objectContaining({
         begin: "0x1000",
@@ -85,7 +87,7 @@ describe("MI result strategies", () => {
     expect(strategy.canHandle("threads")).toBe(true);
     expect(handled).toBe(true);
     expect(host.gdbDB.threads.size).toBe(1);
-    expect(mockWebContentsSend).toHaveBeenCalledWith(
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith(
       "data-threads",
       expect.objectContaining({
         th: host.gdbDB.threads,
@@ -123,7 +125,7 @@ describe("MI result strategies", () => {
     expect(strategy.canHandle("stack")).toBe(true);
     expect(handled).toBe(true);
     expect(host.gdbDB.stackFrames[0]?.active).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith(
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith(
       "source-file",
       expect.objectContaining({
         fileName: "a.c",
@@ -163,3 +165,4 @@ describe("MI result strategies", () => {
     );
   });
 });
+

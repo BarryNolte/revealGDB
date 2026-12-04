@@ -15,7 +15,7 @@ export type DisasmInstructionPart = {
   functionAddress?: string;
 };
 
-export type GroupCaptionProps = {
+type GroupCaptionProps = {
   field?: string;
   groupKey?: string;
   key?: string;

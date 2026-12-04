@@ -13,9 +13,9 @@ export type { NormalizedConnection };
 // Types
 // ---------------------------------------------------------------------------
 
-export type Platform = "win32" | "linux" | "darwin";
+type Platform = "win32" | "linux" | "darwin";
 
-export type ShellOption = {
+type ShellOption = {
   type: string;
   platform: Platform[];
   cmdLine: string;

@@ -9,7 +9,7 @@ import type { MouseCallback } from "./MouseKeyboardHandler";
 import HexEditorHeader from "./HexEditorHeader";
 
 /** Props for the HexDataView component */
-export interface HexDataViewProps {
+interface HexDataViewProps {
   /** Binary data source to display */
   datasource: Uint8Array;
   /** Callback for mouse/keyboard events */

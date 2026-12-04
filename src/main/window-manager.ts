@@ -2,23 +2,42 @@
  * Implements window manager for revealGDB runtime behavior.
  *
  * @remarks
- * Exported symbols include `createMainWindow`, `createDebugWindow`, `loadMainWindow`, `restoreWindowBounds`, `wireWindowCloseHandlers`, `resolvePreloadPath`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Exported symbols include {@link createMainWindow}, {@link createDebugWindow}, {@link createSecondaryWindow},
+ * {@link loadMainWindow}, {@link loadSecondaryWindow}, {@link restoreWindowBounds}, {@link wireWindowCloseHandlers},
+ * and {@link resolvePreloadPath}. This module handles Electron window lifecycle and configuration.
+ * Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ *
+ * @module main/window-manager
  */
 
 import { BrowserWindow, screen } from "electron";
 import path, { join } from "path";
 import { pathToFileURL } from "url";
-//import { dockWindowManager } from "../renderer/utilities/window-dock-manager";
 
-//const MAIN_WINDOW_SIZE_PREFIX = "gdb.gui.layouts.main.windowSize";
+/** Default prefix for window size settings keys */
 const DEFAULT_WINDOW_SIZE_PREFIX = "gdb.gui.layouts.main.windowSize";
 
+/**
+ * Settings interface for window size configuration.
+ * @internal
+ */
 export type WindowSizeSettings = {
   getSync: (key: string) => unknown;
 };
 
+/**
+ * Callback invoked when a window is moved.
+ * @public
+ */
 export type OnWindowMoved = () => void;
 
+/**
+ * Calculates default window size based on screen dimensions.
+ *
+ * @param fraction - Fraction of screen size to use (0.0 to 1.0)
+ * @returns Object with calculated width and height
+ * @internal
+ */
 function getDefaultWindowSize(fraction: number): { width: number; height: number } {
   const { width: screenWidth = 1280, height: screenHeight = 720 } =
     screen?.getPrimaryDisplay?.().workAreaSize ?? {};
@@ -30,10 +49,12 @@ function getDefaultWindowSize(fraction: number): { width: number; height: number
 }
 
 /**
- * Creates main window for downstream use.
+ * Creates the main application window.
  *
- * @param preloadPath - Filesystem or source path used to locate the target resource.
- * @returns The computed result produced by this operation.
+ * @param preloadPath - Filesystem path to the preload script
+ * @param onWindowMoved - Optional callback for window move events
+ * @returns A configured Electron BrowserWindow instance
+ * @public
  */
 
 /**

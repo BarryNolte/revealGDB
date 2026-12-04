@@ -1,11 +1,15 @@
 /**
- * Implements main for revealGDB runtime behavior.
+ * Main Electron process entry point for revealGDB debugger application.
  *
  * @remarks
- * Exported symbols include `isMac`, `isWin`, `isLinux`, `isDebug`, `AppSettings`, `mainWindow`, `gdbInterface`, `gdbAppInfo`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Re-exports platform constants ({@link isMac}, {@link isWin}, {@link isLinux}, {@link isDebug})
+ * and exports application state ({@link AppSettings}, {@link mainWindow}, {@link gdbInterface}, {@link gdbAppInfo}).
+ * This module orchestrates Electron app lifecycle, window management, IPC setup, and GDB initialization.
+ * Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ *
+ * @module main/main
  */
 import { app, BrowserWindow, ipcMain, nativeTheme } from "electron";
-// import path from "path";
 import type { NormalizedConnection } from "../common/connection-types";
 import { WindowDockManager } from "../renderer/utilities/window-dock-manager";
 import { registerAppEvents } from "./app-events";
@@ -53,9 +57,10 @@ const fontList: Map<string, string> = new Map<string, string>();
 const startupEpochMs = Date.now();
 
 /**
- * Performs log startup milestone as part of this module's internal workflow.
+ * Logs a startup milestone with elapsed time.
  *
- * @param label - Value for `label` consumed by this operation.
+ * @param label - Description of the milestone
+ * @internal
  */
 function logStartupMilestone(label: string): void {
   const elapsedMs = Date.now() - startupEpochMs;
@@ -63,35 +68,34 @@ function logStartupMilestone(label: string): void {
 }
 
 /**
- * Performs initialization of the multi-window hub as part of this module's internal workflow.
- * This is where all multi-window related state and behavior is managed.
+ * Multi-window hub for managing secondary windows and their state.
+ * @public
  */
 export const multiWindowHub = new MultiWindowHub(AppSettings);
 
 /**
- * Performs initialization of the dock window manager as part of this module's internal workflow.
- * This is where all dock window related state and behavior is managed.
+ * Dock window manager for coordinating docking UI layouts.
+ * @public
  */
 export const dockWindowManager: WindowDockManager = new WindowDockManager();
 
+/** Main application window */
 export let mainWindow: BrowserWindow;
+/** Optional debug/DevTools window */
 let debugWindow: BrowserWindow | undefined;
 
+/** GDB/MI interface for debugger communication */
 export let gdbInterface: miInterface;
 
+/** Application version and build information */
 export const gdbAppInfo: Map<string, unknown> = new Map<string, unknown>();
 
 /**
- * Performs is selected connection as part of this module's internal workflow.
+ * Type guard for validated NormalizedConnection.
  *
- * @param value - Value to validate, normalize, or transform before further processing.
- * @returns The computed result produced by this operation.
- */
-/**
- * Performs isSelectedConnection as part of this module's internal workflow.
- *
- * @param value - value parameter.
- * @returns The computed result produced by this operation.
+ * @param value - Value to check
+ * @returns True if value is a valid NormalizedConnection
+ * @internal
  */
 function isSelectedConnection(value: unknown): value is NormalizedConnection {
   if (!value || typeof value !== "object") {

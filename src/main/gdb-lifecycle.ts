@@ -1,8 +1,12 @@
 /**
- * Implements gdb lifecycle for revealGDB runtime behavior.
+ * Implements GDB lifecycle management for revealGDB debugger integration.
  *
  * @remarks
- * Exported symbols include `createGdbInterface`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Exported symbols include {@link createGdbInterface} and {@link SettingsLike}. This module initializes
+ * the GDB/MI interface, sets up IPC message routing for debugger output, and manages the connection lifecycle.
+ * Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ *
+ * @module main/gdb-lifecycle
  */
 import { BrowserWindow } from "electron";
 import path from "path";
@@ -18,23 +22,26 @@ import {
 import { disconnectAndResetApplication } from "./utilities/disconnect-helper";
 import { GeneralInfoSender } from "./utilities/GeneralInfoSender";
 
+/**
+ * Settings-like object for accessing application configuration.
+ *
+ * @public
+ */
 export type SettingsLike = {
   getSync: (key: string) => unknown;
 };
 
 /**
- * Creates gdb interface for downstream use.
+ * Creates and initializes the GDB/MI interface with IPC routing.
  *
- * @param mainWindow - Value for `mainWindow` consumed by this operation.
- * @param _appSettings - Value for `appSettings` consumed by this operation.
- * @returns The computed result produced by this operation.
- */
-/**
- * Performs createGdbInterface as part of this module's internal workflow.
+ * @remarks
+ * Sets up all debugger output streams to route through IPC channels to the renderer.
+ * Also initializes post-startup and post-stop command sequences.
  *
- * @param mainWindow - mainWindow parameter.
- * @param _appSettings - _appSettings parameter.
- * @returns The computed result produced by this operation.
+ * @param mainWindow - The main application window for IPC communication
+ * @param _appSettings - Application settings for configuration
+ * @returns An initialized miInterface instance
+ * @public
  */
 export function createGdbInterface(
   mainWindow: BrowserWindow,

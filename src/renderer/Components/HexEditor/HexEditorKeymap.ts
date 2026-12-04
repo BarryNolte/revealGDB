@@ -2,9 +2,9 @@
  * Provides hex editor keymap behavior for hex editor rendering, navigation, and input handling.
  *
  * @remarks
- * Exported symbols include `KeyAction`, `resolveKeyAction`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Exported symbols include `resolveKeyAction`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
  */
-export type KeyAction =
+type KeyAction =
   | { type: "move"; delta: number; preventDefault?: boolean }
   | { type: "cancel" }
   | { type: "input"; value: string }

@@ -52,11 +52,12 @@ export function sendToRenderer(channel: string, ...args: unknown[]): void {
  * @param args - Data payload.
  */
 export function sendToAllRenderers(channel: string, ...args: unknown[]): void {
-  const windows = rendererWindowsProvider?.().filter(
-    (window) => !window.isDestroyed() && !window.webContents.isDestroyed(),
-  );
+  const windows =
+    rendererWindowsProvider?.()?.filter(
+      (window) => !window.isDestroyed() && !window.webContents.isDestroyed(),
+    ) ?? [];
 
-  if (!windows || windows.length === 0) {
+  if (windows.length === 0) {
     sendToRenderer(channel, ...args);
     return;
   }

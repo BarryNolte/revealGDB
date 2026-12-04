@@ -15,12 +15,14 @@ import { gdbStateDatabase } from "../../../../src/main/mi-interface/gdb-state-da
 import { MiNotifyAsyncHandler } from "../../../../src/main/mi-interface/mi-notify-handler";
 import { MiOutputHost } from "../../../../src/main/mi-interface/mi-output-types";
 
-const { mockWebContentsSend } = vi.hoisted(() => ({
+const { mockWebContentsSend, mockSendToAllRenderers } = vi.hoisted(() => ({
   mockWebContentsSend: vi.fn(),
+  mockSendToAllRenderers: vi.fn(),
 }));
 
 vi.mock("../../../../src/main/ipc-sender", () => ({
   sendToRenderer: mockWebContentsSend,
+  sendToAllRenderers: mockSendToAllRenderers,
 }));
 
 describe("MiNotifyAsyncHandler", () => {
@@ -40,7 +42,7 @@ describe("MiNotifyAsyncHandler", () => {
 
     expect(ok).toBe(true);
     expect(host.gdbDB.threadGroups.has("i1")).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-threads", {
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", {
       th: host.gdbDB.threads,
       grp: host.gdbDB.threadGroups,
     });
@@ -181,7 +183,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord('=thread-group-started,id="i1",pid="1234"');
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-threads", expect.anything());
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", expect.anything());
   });
 
   it("handles =thread-group-exited", () => {
@@ -189,7 +191,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord('=thread-group-exited,id="i1"');
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-threads", expect.anything());
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", expect.anything());
   });
 
   it("handles =thread-group-removed", () => {
@@ -235,7 +237,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord('=thread-created,id="1",group-id="i1"');
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-threads", expect.anything());
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", expect.anything());
   });
 
   it("handles =thread-created with no regex match", () => {
@@ -251,7 +253,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord('=thread-exited,id="1",group-id="i1"');
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-threads", expect.anything());
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", expect.anything());
   });
 
   it("handles =thread-exited with no id match", () => {
@@ -289,7 +291,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord(bkptData);
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
   });
 
   it("handles =breakpoint-created with no regex match → returns false", () => {
@@ -304,7 +306,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord(bkptModData);
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
   });
 
   it("handles =breakpoint-modified with no regex match → returns false", () => {
@@ -319,7 +321,7 @@ describe("MiNotifyAsyncHandler", () => {
     const handler = new MiNotifyAsyncHandler(host);
     const ok = handler.parseNotifyAsyncRecord('=breakpoint-deleted,id="1"');
     expect(ok).toBe(true);
-    expect(mockWebContentsSend).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
+    expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
   });
 
   it("handles =breakpoint-deleted with no id match", () => {
@@ -389,3 +391,4 @@ describe("MiNotifyAsyncHandler", () => {
     expect(host.emit).toHaveBeenCalledWith("log-stream", expect.not.stringContaining("format="));
   });
 });
+

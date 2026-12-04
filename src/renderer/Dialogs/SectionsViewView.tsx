@@ -517,7 +517,7 @@ function SectionsVisualization({ symbolFiles, options }: SectionsVisualizationPr
   );
 }
 
-export type SectionsViewViewProps = {
+type SectionsViewViewProps = {
   visible: boolean;
   symbolFiles: gdbSymbolFiles | null;
   hideDialog: () => void;

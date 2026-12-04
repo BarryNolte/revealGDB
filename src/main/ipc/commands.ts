@@ -328,7 +328,8 @@ function refreshDebuggerDataAfterPanelMove(context: IpcRegistrationContext): voi
   const gdbDB = context.getGdbInterface().gdbDB;
   gdbDB.allDataUpdateUI();
 
-  const activeFrame = gdbDB.stackFrames.find((frame) => frame.active) ?? gdbDB.stackFrames[0];
+  const stackFrames = Array.isArray(gdbDB.stackFrames) ? gdbDB.stackFrames : [];
+  const activeFrame = stackFrames.find((frame) => frame.active) ?? stackFrames[0];
   if (!activeFrame) {
     return;
   }

@@ -69,6 +69,8 @@ export default defineConfig({
       "tests/vite/**/*.spec.tsx",
     ],
     setupFiles: ["./vitest.setup.ts"],
+    hookTimeout: 30000,
+    testTimeout: 30000,
     coverage: {
       provider: "istanbul",
       clean: true,

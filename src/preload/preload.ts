@@ -1,8 +1,18 @@
 /**
- * Defines preload preload bridge contracts exposed to the renderer process.
+ * Preload script for Electron renderer process IPC bridge.
  *
  * @remarks
- * This file primarily contains internal declarations and implementation details. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * This module runs in a privileged Node.js context and uses {@link contextBridge} to safely expose
+ * IPC communication methods to the renderer process. It bridges the main and renderer processes through
+ * the `window.ipcToMain` API defined in {@link IElectronAPI}.
+ *
+ * **IMPORTANT**: This implementation must be kept in sync with {@link IElectronAPI} in `./interface.d.ts`
+ * for proper TypeScript type checking and code completion in the renderer process.
+ *
+ * **Security**: contextBridge provides isolation between the privileged Node.js context and the
+ * renderer process, preventing direct access to Node.js APIs while allowing controlled communication.
+ *
+ * @module preload/preload
  */
 import { contextBridge, ipcRenderer } from "electron";
 import {
@@ -13,33 +23,22 @@ import {
 } from "../common/ipc-contracts";
 import type { IElectronAPI } from "./interface";
 
+/** @internal */
 type IpcApiCore = Pick<
   IElectronAPI,
   "messages" | "notifications" | "debuggerData" | "queries" | "commands"
 >;
 
 /**
- * Performs subscribe as part of this module's internal workflow.
+ * Subscribes to IPC messages from the main process.
  *
- * @template T - Generic type parameter used by this API.
- * @param channel - Value for `channel` consumed by this operation.
- * @param callback - Callback invoked when the associated event occurs.
- * @returns The computed result produced by this operation.
+ * @template T - Type of data expected from the channel
+ * @param channel - IPC channel name to subscribe to
+ * @param callback - Function to invoke when messages are received
+ * @returns Function to unsubscribe from the channel
+ * @internal
  */
 function subscribe<T>(channel: string, callback: (data: T) => void): () => void {
-  /**
-   * Performs listener as part of this module's internal workflow.
-   *
-   * @param _event - Value for `_event` consumed by this operation.
-   * @param value - Value to validate, normalize, or transform before further processing.
-   */
-  /**
-   * Performs listener as part of this module's internal workflow.
-   *
-   * @param _event - _event parameter.
-   * @param value - value parameter.
-   * @returns The computed result produced by this operation.
-   */
   const listener = (_event: Electron.IpcRendererEvent, value: T) => callback(value);
   ipcRenderer.on(channel, listener);
   return () => {
@@ -48,43 +47,30 @@ function subscribe<T>(channel: string, callback: (data: T) => void): () => void 
 }
 
 /**
- * Performs invoke as part of this module's internal workflow.
+ * Invokes a main process handler and waits for response.
  *
- * @param channel - Value for `channel` consumed by this operation.
+ * @param channel - IPC channel name to invoke
+ * @returns Promise resolving to the handler response
+ * @internal
  */
 function invoke(channel: string) {
   return ipcRenderer.invoke(channel);
 }
 
 /**
- * Performs send as part of this module's internal workflow.
+ * Sends a message to the main process without expecting a response.
  *
- * @param channel - Value for `channel` consumed by this operation.
- * @param value - Value to validate, normalize, or transform before further processing.
- */
-/**
- * Performs send as part of this module's internal workflow.
- *
- * @param channel - channel parameter.
- * @param value - value parameter.
- * @returns The computed result produced by this operation.
+ * @param channel - IPC channel name
+ * @param value - Data to send
+ * @internal
  */
 function send(channel: string, value: unknown) {
   ipcRenderer.send(channel, value);
 }
 
 /**
- * Preload script for Electron renderer process.
- *
- * This script runs in a privileged context before the renderer process loads.
- * It uses contextBridge to safely expose IPC communication methods to the renderer.
- *
- * IMPORTANT: This implementation must be kept in sync with ./src/preload/interface.d.ts
- * for proper TypeScript type checking and code completion in the renderer process.
- *
- * Security: contextBridge provides isolation between the privileged Node.js context
- * and the renderer process, preventing direct access to Node.js APIs while allowing
- * controlled communication via the exposed ipcToMain API.
+ * IPC API exposed to the renderer process via contextBridge.
+ * @internal
  */
 const ipcApi: IpcApiCore = {
   messages: {

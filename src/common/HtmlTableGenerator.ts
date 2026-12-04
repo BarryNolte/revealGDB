@@ -10,7 +10,7 @@ export interface TableData<Row extends Record<string, unknown>> {
   title?: string;
 }
 
-export interface TableOptions {
+interface TableOptions {
   titleHeaderBgColor: string;
   titleTextColor: string;
   headerBgColor: string;
@@ -22,7 +22,7 @@ export interface TableOptions {
   showTableHeader?: boolean;
 }
 
-export interface ConditionalStyle<Row> {
+interface ConditionalStyle<Row> {
   targetColumn: string;
   dependsOnColumn: string;
   rule: (value: unknown, row: Row) => boolean;

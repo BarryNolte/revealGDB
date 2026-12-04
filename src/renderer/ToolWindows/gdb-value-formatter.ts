@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Parser and HTML renderer for GDB value strings.
  *
  * @remarks
@@ -115,8 +115,9 @@ const STRUCT_FIELD_RE = /^(\w+)\s*=\s*([\s\S]*)$/;
  * Recursively parse a raw GDB value string into a {@link GdbValueNode} tree.
  *
  * @param raw - The raw string from GDB (e.g. `{bar = 3, xax = {har = 3}}`).
+ * @internal
  */
-function parseGdbValue(raw: string): GdbValueNode {
+export function parseGdbValue(raw: string): GdbValueNode {
   const trimmed = raw.trim();
 
   // Non-struct scalar, OR function pointer `{type} address <symbol>` (starts

@@ -1,8 +1,13 @@
 /**
- * Defines interface d preload bridge contracts exposed to the renderer process.
+ * TypeScript declarations for the Electron IPC API exposed to the renderer process.
  *
  * @remarks
- * Exported symbols include `IElectronAPI`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Exported symbols include {@link IElectronAPI}. This module defines the complete type contract for
+ * main-renderer communication. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ *
+ * **IMPORTANT**: This interface must be kept in sync with {@link preload.ts} to ensure type safety.
+ *
+ * @module preload/interface
  */
 import {
   gdbAsmRow,
@@ -31,72 +36,136 @@ import {
 import { ILocal } from "../common/local-view";
 import { GdbSettings } from "../common/settings-types";
 
+/** Callback function to unsubscribe from an event */
 type Unsubscribe = () => void;
+/** Generic callback for receiving values */
 type ValueCallback<T> = (data: T) => void;
+/** Callback specifically for console/text messages */
 type ConsoleCallback = ValueCallback<string>;
+/** Payload when native theme changes */
 type ThemeChangedPayload = { shouldUseDarkColors: boolean };
+/** Payload containing thread and thread group maps */
 type ThreadsPayload = { th: Map<string, gdbThread>; grp: Map<string, gdbThreadGroup> };
 
 /**
- * Electron IPC API interface exposed to the renderer process.
+ * Electron IPC API interface exposed to the renderer process via contextBridge.
+ *
+ * @remarks
  * This interface defines all communication channels between the main and renderer processes.
- * Each method returns a cleanup function to remove the event listener when no longer needed.
+ * Each subscription method returns an unsubscribe function to remove the event listener.
+ * Query methods return Promises that resolve with the requested data.
+ * Command methods send data or instructions to the main process.
+ *
+ * Access this API in the renderer via `window.ipcToMain` (defined in preload.ts).
+ *
+ * @public
  */
 export interface IElectronAPI {
+  /**
+   * Console output stream subscriptions from the GDB debugger.
+   * @public
+   */
   messages: {
+    /** Subscribes to console output messages */
     console: (callback: ConsoleCallback) => Unsubscribe;
+    /** Subscribes to log output messages */
     log: (callback: ConsoleCallback) => Unsubscribe;
+    /** Subscribes to error output messages */
     error: (callback: ConsoleCallback) => Unsubscribe;
+    /** Subscribes to debug output messages */
     debug: (callback: ConsoleCallback) => Unsubscribe;
+    /** Subscribes to HTML-formatted output messages */
     html: (callback: ConsoleCallback) => Unsubscribe;
   };
 
+  /**
+   * Application and connection notifications from main process.
+   * @public
+   */
   notifications: {
+    /** Connection status changes (connecting, connected, disconnected, etc.) */
     connectionStatus: (callback: ValueCallback<ConnectionStatusPayload>) => Unsubscribe;
+    /** UI command notifications (open dialogs, update state, etc.) */
     render: (callback: ValueCallback<NotifyRenderMessage>) => Unsubscribe;
+    /** Native system theme changes (light/dark mode) */
     themeChanged: (callback: ValueCallback<ThemeChangedPayload>) => Unsubscribe;
   };
 
+  /**
+   * Debugger state and data updates from GDB.
+   * @public
+   */
   debuggerData: {
+    /** CPU register values */
     registers: (callback: ValueCallback<Map<string, gdbRegisters>>) => Unsubscribe;
+    /** Call stack frames */
     stackFrames: (callback: ValueCallback<gdbStackFrame[]>) => Unsubscribe;
+    /** Current source file and location information */
     sourceFile: (callback: ValueCallback<gdbShowSourceInfo>) => Unsubscribe;
+    /** Local variables at current scope */
     locals: (callback: ValueCallback<ILocal[] | undefined>) => Unsubscribe;
+    /** Active threads and thread groups */
     threads: (callback: ValueCallback<ThreadsPayload>) => Unsubscribe;
+    /** Active breakpoints */
     breakpoints: (callback: ValueCallback<Map<string, gdbBreakpoint>>) => Unsubscribe;
+    /** Memory contents at specified address */
     memory: (callback: ValueCallback<MemoryData>) => Unsubscribe;
+    /** Disassembled code and instructions */
     disassembly: (callback: ValueCallback<gdbAsmRow[]>) => Unsubscribe;
+    /** Available functions in loaded symbols */
     functions: (callback: ValueCallback<gdbFunction[]>) => Unsubscribe;
   };
 
+  /**
+   * Request-response query methods for data from main process.
+   * @public
+   */
   queries: {
     app: {
+      /** Gets the current application settings */
       getSettings: () => Promise<GdbSettings>;
+      /** Gets list of available system fonts */
       getSystemFonts: () => Promise<string[]>;
+      /** Gets version and build information */
       getVersionInfo: () => Promise<Map<string, unknown>>;
+      /** Gets list of open window titles */
       getOpenWindowTitles: () => Promise<OpenWindowTitle[]>;
     };
     environment: {
+      /** Gets list of WSL (Windows Subsystem for Linux) distributions */
       getWslDistrobutions: () => Promise<WslDistro[]>;
     };
     debugger: {
+      /** Gets all function names from loaded symbols */
       getFunctionNames: () => Promise<gdbFunction[]>;
+      /** Gets variable at specified source position */
       queryVarAtPosition: (
         sourceFile: string,
         line: number,
         col: number,
       ) => Promise<gdbVarLocation | undefined>;
+      /** Gets variable by name in current scope */
       getVarByName: (sourceFile: string, varName: string) => Promise<gdbVarLocation | undefined>;
+      /** Evaluates an expression in the debugger */
       evaluateExpression: (expr: string) => Promise<string | undefined>;
+      /** Gets executable sections data */
       getSectionData: () => Promise<gdbSymbolFiles>;
+      /** Gets source file information at specified location */
       showSourceAt: (fileName: string, line: string) => Promise<gdbShowSourceInfo>;
     };
   };
 
+  /**
+   * Command methods to send actions to the main process.
+   * @public
+   */
   commands: {
     debugger: {
+      /** Sends a GDB command to the debugger */
       sendGdbCommand: (command: DebuggerCommand) => Promise<void>;
+      /** Sends Ctrl+D signal to GDB */
       sendControlD: () => void;
+      /** Responds to a dangerous command confirmation prompt */
       respondToDangerousCommand: (response: DangerousCommandResponse) => void;
     };
     app: {

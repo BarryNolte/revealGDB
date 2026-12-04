@@ -1,8 +1,12 @@
 /**
- * Implements mi interface logic for processing GDB/MI output and debugger state transitions.
+ * Implements GDB/MI (Machine Interface) processing for debugger state management.
  *
  * @remarks
- * Exported symbols include `GdbCommandInterface`, `miInterface`. It sits on the debugger data path that translates MI records into typed stores and notifications.
+ * Exported symbols include {@link GdbCommandInterface}, {@link gdbShowSourceInfo}, and {@link miInterface}.
+ * This module sits on the debugger data path, translating GDB/MI records into typed stores and notifications.
+ * It orchestrates connection management, command execution, and output processing.
+ *
+ * @module main/mi-interface/mi-interface
  */
 import { EventEmitter } from "events";
 import { SelectedConnection } from "../../common/gdb-common";
@@ -17,24 +21,55 @@ import { DEBUG_STREAM, ERROR_STREAM, HTML_STREAM } from "./mi-stream-events";
 
 export type { gdbShowSourceInfo };
 
+/**
+ * Interface for executing debugger control commands.
+ *
+ * @remarks
+ * Provides a high-level API for debugger control independent of the underlying MI protocol.
+ *
+ * @public
+ */
 export interface GdbCommandInterface {
+  /** Continues execution of the debugged program */
   continueExecution(): void;
+  /** Steps over the current source line */
   stepOver(): void;
+  /** Steps into the current source line */
   stepInto(): void;
+  /** Steps out of the current function */
   stepOut(): void;
+  /** Pauses execution of the debugged program */
   pauseExecution(): void;
+  /** Stops debugging and disconnects from the debugger */
   stopDebugging(): void;
+  /** Sends Ctrl+D (EOF) signal to the debugger */
   sendControlD(): void;
+  /** Executes an arbitrary GDB command */
   runCommand(command: string): void;
 }
 
+/**
+ * GDB/MI interface for managing debugger communication and state.
+ *
+ * @remarks
+ * This class extends EventEmitter to broadcast debugger state changes.
+ * It manages the connection to GDB, routes output to handlers, and maintains
+ * the debugger state database that tracks threads, breakpoints, variables, etc.
+ *
+ * @public
+ */
 export class miInterface extends EventEmitter implements GdbCommandInterface {
+  /** Counter for debug message sequencing */
   private static lnum: number = 0;
+  /** Active GDB connector instance */
   private conn: GdbConnector | null = null;
+  /** Debugger state database */
   readonly gdbDB: gdbStateDatabase = new gdbStateDatabase();
+  /** Flag indicating if an expression evaluation is in progress */
   public evaluatingExpression: boolean = false;
-  // Captures multi-line MI outputs (e.g., symbol files, function list).
+  /** Captures multi-line MI outputs (e.g., symbol files, function list) */
   private outputCapture: GdbOutputCapture = new GdbOutputCapture(this.gdbDB);
+  /** Processor for MI output events */
   private readonly outputProcessor: MiOutputProcessor = new MiOutputProcessor({
     gdbDB: this.gdbDB,
     emit: (eventName: string, ...args: unknown[]) => {
@@ -49,7 +84,9 @@ export class miInterface extends EventEmitter implements GdbCommandInterface {
     },
   });
 
+  /** Commands to run after GDB startup completes */
   public onStartup: string[] = ["-list-features", "-data-list-register-names"];
+  /** Commands to run when GDB stops at a breakpoint or pauses */
   public onStopped: string[] = [
     "-data-list-register-values x",
     "-stack-list-frames",
@@ -57,6 +94,10 @@ export class miInterface extends EventEmitter implements GdbCommandInterface {
     "-thread-info",
   ];
 
+  /**
+   * Constructs a new miInterface instance.
+   * @public
+   */
   constructor() {
     super();
     this.gdbDB.on(ERROR_STREAM, (line: string) => {
@@ -68,20 +109,22 @@ export class miInterface extends EventEmitter implements GdbCommandInterface {
   }
 
   /**
-   * Performs connect as part of this module's public API.
+   * Connects to GDB with the specified connection configuration.
    *
    * @remarks
+   * Establishes the GDB connection, sets up event handlers, and initializes the debugger session.
    * Participates in the MI processing pipeline that updates debugger state and notifications.
    *
-   * @param selectedConnection - Value for `selectedConnection` consumed by this operation.
-   * @returns True when the operation succeeds; otherwise false.
+   * @param selectedConnection - Connection configuration to use
+   * @returns True if connection succeeds; otherwise false
+   * @public
    */
   connect(selectedConnection: SelectedConnection): boolean {
     ConnectionNotifier.getInstance().startWatchingConsole();
     this.conn = new gdbConnectorIdfOnWsl(this.gdbDB);
 
     this.conn.on("gdb-exit", () => {
-      // console.log("GDB exited");
+      // Connection terminated
     });
 
     this.conn.on("gdb-data", (args: OutputAvailableEventArgs): void => {
@@ -101,19 +144,20 @@ export class miInterface extends EventEmitter implements GdbCommandInterface {
     });
 
     this.on("gdb-idle", () => {
-      // console.log("GDB is idle");
+      // GDB is idle and ready for input
     });
 
     return this.conn.Start(selectedConnection);
   }
 
   /**
-   * Performs send output to handler as part of this module's public API.
+   * Routes GDB output to the appropriate handler.
    *
    * @remarks
-   * Participates in the MI processing pipeline that updates debugger state and notifications.
+   * Processes output from GDB, routes to output processor and captures multi-line output as needed.
    *
-   * @param args - Configuration values that control how this operation executes.
+   * @param args - Output event arguments from GDB
+   * @internal
    */
   private sendOutputToHandler(args: OutputAvailableEventArgs) {
     if (AppSettings.getSync("gdb.gui.showDebugInfo") as boolean) {
@@ -128,14 +172,14 @@ export class miInterface extends EventEmitter implements GdbCommandInterface {
   }
 
   /**
-   * Performs disconnect as part of this module's public API.
+   * Disconnects from GDB and cleans up resources.
    *
    * @remarks
-   * Participates in the MI processing pipeline that updates debugger state and notifications.
+   * Closes the GDB connection and stops monitoring console output.
+   *
+   * @public
    */
   disconnect(): void {
-    // console.log("Disconnecting from GDB");
-
     ConnectionNotifier.getInstance().endWatchingConsole();
 
     if (this.conn) {
@@ -146,7 +190,7 @@ export class miInterface extends EventEmitter implements GdbCommandInterface {
   }
 
   /**
-   * Performs send as part of this module's public API.
+   * Sends data to GDB.
    *
    * @remarks
    * Participates in the MI processing pipeline that updates debugger state and notifications.

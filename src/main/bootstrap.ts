@@ -2,7 +2,12 @@
  * Implements bootstrap for revealGDB runtime behavior.
  *
  * @remarks
- * Exported symbols include `SettingsLike`, `applyDefaultSettings`, `logStartupDiagnostics`, `warmSystemFonts`, `maybeInstallDevTools`, `collectVersionInfo`. Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ * Exported symbols include {@link SettingsLike}, {@link applyDefaultSettings}, {@link logStartupDiagnostics},
+ * {@link warmSystemFonts}, {@link maybeInstallDevTools}, and {@link collectVersionInfo}.
+ * This module handles initialization of application settings, fonts, and development tools during startup.
+ * Keep this module focused on one cohesive concern to reduce cross-layer coupling.
+ *
+ * @module main/bootstrap
  */
 import { screen } from "electron";
 import { fontace } from "fontace";
@@ -12,6 +17,11 @@ import os from "node:os";
 import type { Display } from "electron";
 import { debugLog } from "./utilities/logger";
 
+/**
+ * Settings object interface for bootstrap configuration.
+ *
+ * @public
+ */
 export type SettingsLike = {
   file: () => string;
   hasSync: (key: string) => boolean;
@@ -24,6 +34,12 @@ export type SettingsLike = {
   }) => void;
 };
 
+/**
+ * Configures application settings store with standard options.
+ *
+ * @param appSettings - Settings object to configure
+ * @public
+ */
 export function configureAppSettings(appSettings: SettingsLike): void {
   appSettings.configure?.({
     atomicSave: true,
@@ -33,10 +49,10 @@ export function configureAppSettings(appSettings: SettingsLike): void {
   });
 }
 /**
- * Performs applyDefaultSettings as part of this module's internal workflow.
+ * Applies default settings values if not already configured.
  *
- * @param appSettings - appSettings parameter.
- * @returns The computed result produced by this operation.
+ * @param appSettings - Settings store to populate with defaults
+ * @public
  */
 
 export function applyDefaultSettings(appSettings: SettingsLike): void {

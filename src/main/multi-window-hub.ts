@@ -1,41 +1,101 @@
+/**
+ * Implements multi-window management hub for revealGDB.
+ *
+ * @remarks
+ * Exported symbols include {@link MAIN_WINDOW_UNIQUE_ID}, {@link DEVTOOLS_WINDOW_UNIQUE_ID},
+ * {@link WindowInfo}, {@link OpenWindowInfo}, and {@link MultiWindowHub}.
+ * This module coordinates the creation, tracking, and persistence of multiple application windows.
+ *
+ * @module main/multi-window-hub
+ */
 import { BrowserWindow } from "electron";
 import { mapElectronWindowToWinPos } from "./mappers/window-pos-mapper";
 import { MAIN_WINDOW_LAYOUT_PREFIX } from "./layout-keys";
 import { GdbAny } from "../common/gdb-common";
 import type { AppSettingsLike } from "./app-settings";
 
+/** Unique identifier for the main application window */
 export const MAIN_WINDOW_UNIQUE_ID = "main";
+/** Unique identifier for the DevTools window */
 export const DEVTOOLS_WINDOW_UNIQUE_ID = "devtools";
 
+/**
+ * Information about a tracked window.
+ *
+ * @public
+ */
 export type WindowInfo = {
   window: BrowserWindow;
   uniqueId?: string;
   title?: string;
 };
 
+/**
+ * Information about an open window.
+ *
+ * @remarks
+ * Contains data for displaying open windows in UI lists or menus.
+ *
+ * @public
+ */
 export type OpenWindowInfo = {
   uniqueId: string;
   title: string;
   webContentsId: number;
 };
+
+/**
+ * Hub for managing multiple application windows and their state.
+ *
+ * @remarks
+ * Coordinates window creation, tracking, dock layout persistence, and restoration.
+ * Ensures window positions and layouts are saved across application sessions.
+ *
+ * @public
+ */
 export class MultiWindowHub {
   private windows: WindowInfo[] = [];
   private readonly appSettings: AppSettingsLike;
   private persistSuspended = 0;
   private readonly windowsClosedDuringShutdown = new WeakSet<BrowserWindow>();
 
+  /**
+   * Constructs a new MultiWindowHub.
+   *
+   * @param appSettings - Application settings store for persistence
+   */
   constructor(appSettings: AppSettingsLike) {
     this.appSettings = appSettings;
   }
 
+  /**
+   * Suspends persistence of window state changes.
+   *
+   * @remarks
+   * Useful during batch operations to avoid multiple disk writes.
+   * @public
+   */
   suspendPersistence(): void {
     this.persistSuspended += 1;
   }
 
+  /**
+   * Resumes persistence of window state changes.
+   *
+   * @public
+   */
   resumePersistence(): void {
     this.persistSuspended = Math.max(0, this.persistSuspended - 1);
   }
 
+  /**
+   * Executes an action with persistence temporarily suspended.
+   *
+   * @template T - Return type of the action
+   * @param action - Function to execute with persistence paused
+   * @returns Result of the action
+   * @public
+   */
   withPersistencePaused<T>(action: () => T): T {
     this.suspendPersistence();
     try {
@@ -45,6 +105,13 @@ export class MultiWindowHub {
     }
   }
 
+  /**
+   * Restores previously saved secondary windows from settings.
+   *
+   * @param createSecondaryWindowFn - Factory function to create new windows
+   * @returns Array of restored BrowserWindow instances
+   * @public
+   */
   restoreSavedSecondaryWindows(
     createSecondaryWindowFn: (
       title: string,

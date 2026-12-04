@@ -15,7 +15,7 @@ import {
 import { resolveKeyAction } from "./HexEditorKeymap";
 
 /** Type definition for mouse event types */
-export type MouseEventType = "Over" | "Leave" | "Click";
+type MouseEventType = "Over" | "Leave" | "Click";
 
 /** Callback signature for mouse/keyboard events from view components */
 export type MouseCallback = (type: MouseEventType, value: string) => void;

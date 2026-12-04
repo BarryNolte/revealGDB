@@ -87,6 +87,7 @@ vi.mock("../../../src/renderer/utilities/DockMenuConnector.js", () => ({
     createAllWindows = appMocks.dcSpies.createAllWindows;
     getPanelByDisplayName = appMocks.dcSpies.getPanelByDisplayName;
     reconsilePanels = appMocks.dcSpies.reconsilePanels;
+    activatePanel = vi.fn();
     constructor(...args: unknown[]) {
       appMocks.dcSpies.ctor(...args);
       appMocks.setDockConnector(this as unknown as Record<string, unknown>);
@@ -258,12 +259,17 @@ function buildIpc(settingsData: unknown = { gui: {} }) {
   };
 }
 
-/** Render App and flush all async work (promise micro-tasks + a macro-task tick). */
+/** Render App and flush all async work (promise micro-tasks + multiple macro-task ticks). */
 async function renderApp(settingsData: unknown = { gui: {} }) {
   (window as Record<string, unknown>).ipcToMain = buildIpc(settingsData);
   let result!: ReturnType<typeof render>;
   await act(async () => {
     result = render(<App />);
+    // Flush microtasks and multiple macro-task ticks for nested async chains
+    // Multiple ticks needed for: render -> effect -> getSettings -> initializeDockManager -> reconsilePanels
+    await new Promise((r) => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 0));
     await new Promise((r) => setTimeout(r, 0));
   });
   return result;

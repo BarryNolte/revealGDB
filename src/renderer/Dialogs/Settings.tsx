@@ -24,7 +24,7 @@ import { editorThemes } from "../ToolWindows/GdbSourceWindow";
 import "./Settings.css";
 
 /** Props for settings dialog (currently unused) */
-export type SettingsProps = Record<string, never>;
+type SettingsProps = Record<string, never>;
 
 /** Available application themes */
 const themes = ["Light", "Dark", "Auto"];

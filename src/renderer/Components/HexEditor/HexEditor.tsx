@@ -12,10 +12,8 @@ import HexOffsetView from "./view-offset";
 import HexTextView from "./view-text";
 import { ArrayChangeCallback } from "./hex-editor-types";
 
-export type { ArrayChangeCallback };
-
 /** Props for the HexEditor component */
-export interface HexEditorProps {
+interface HexEditorProps {
   /** Starting memory offset for display (e.g., 0x40000) */
   offset: number;
   /** Binary data source to display (Uint8Array) */

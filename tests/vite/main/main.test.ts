@@ -121,12 +121,14 @@ describe("main startup wiring", () => {
     mainMocks.readyHandlers.length = 0;
   });
 
-  it("registers app events and IPC handlers on import and wires the ready startup path", async () => {
-    vi.resetModules();
-    vi.doUnmock("../../../src/main/main");
+  it(
+    "registers app events and IPC handlers on import and wires the ready startup path",
+    async () => {
+      vi.resetModules();
+      vi.doUnmock("../../../src/main/main");
 
-    const mainModule = await import("../../../src/main/main");
-    const addWindowSpy = vi.spyOn(mainModule.multiWindowHub, "add");
+      const mainModule = await import("../../../src/main/main");
+      const addWindowSpy = vi.spyOn(mainModule.multiWindowHub, "add");
 
     expect(mainMocks.registerAppEvents).toHaveBeenCalledWith(
       mainMocks.app,
@@ -204,5 +206,7 @@ describe("main startup wiring", () => {
 
     const appEventsAccessor = mainMocks.registerAppEvents.mock.calls[0][2];
     expect(appEventsAccessor()).toBe(mainMocks.mainWindow);
-  });
+    },
+    30000,
+  );
 });

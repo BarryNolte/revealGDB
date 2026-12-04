@@ -33,7 +33,7 @@ import {
   type ConnectionGridRow,
   type NormalizedConnection,
 } from "./connectionManagerModel";
-export type UseConnectionManagerControllerArgs = {
+type UseConnectionManagerControllerArgs = {
   onCloseCallbackRef: RefObject<(() => void) | null>;
 };
 /**

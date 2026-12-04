@@ -33,13 +33,14 @@ vi.mock("../../../../src/main/utilities/ConnectionNotifier", () => ({
 }));
 
 // Use vi.hoisted() to ensure these mocks are initialized before vi.mock() calls
-const { mockSettings, mockWebContents, mockConnectorFactory } = vi.hoisted(() => ({
+const { mockSettings, mockWebContents, mockSendToAllRenderers, mockConnectorFactory } = vi.hoisted(() => ({
   mockSettings: {
     getSync: vi.fn(() => false),
   },
   mockWebContents: {
     send: vi.fn(),
   },
+  mockSendToAllRenderers: vi.fn(),
   mockConnectorFactory: vi.fn(),
 }));
 
@@ -55,6 +56,7 @@ vi.mock("../../../../src/main/app-settings", () => ({
 
 vi.mock("../../../../src/main/ipc-sender", () => ({
   sendToRenderer: mockWebContents.send,
+  sendToAllRenderers: mockSendToAllRenderers,
 }));
 
 vi.mock("../../../../src/main/mi-interface/gdb-parsers/gdb-output-capture", () => ({
@@ -341,7 +343,7 @@ describe("miInterface", () => {
         '=thread-group-added,id="i1"',
       );
       expect(result).toBe(true);
-      expect(mockWebContents.send).toHaveBeenCalledWith("data-threads", {
+      expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", {
         th: miInterface_instance.gdbDB.threads,
         grp: miInterface_instance.gdbDB.threadGroups,
       });
@@ -351,7 +353,7 @@ describe("miInterface", () => {
       const data = '=thread-group-started,id="i1",pid="1234"';
       const result = await miInterface_instance["parseNotifyAsyncRecord"](data);
       expect(result).toBe(true);
-      expect(mockWebContents.send).toHaveBeenCalledWith("data-threads", {
+      expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", {
         th: miInterface_instance.gdbDB.threads,
         grp: miInterface_instance.gdbDB.threadGroups,
       });
@@ -361,7 +363,7 @@ describe("miInterface", () => {
       const data = '=thread-created,id="1",group-id="i1"';
       const result = await miInterface_instance["parseNotifyAsyncRecord"](data);
       expect(result).toBe(true);
-      expect(mockWebContents.send).toHaveBeenCalledWith("data-threads", {
+      expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-threads", {
         th: miInterface_instance.gdbDB.threads,
         grp: miInterface_instance.gdbDB.threadGroups,
       });
@@ -378,7 +380,7 @@ describe("miInterface", () => {
       const result = await miInterface_instance["parseNotifyAsyncRecord"](bkptData);
       expect(result).toBe(true);
       // Implementation returns a Map (breakpoints), not an Array
-      expect(mockWebContents.send).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
+      expect(mockSendToAllRenderers).toHaveBeenCalledWith("data-brkpts", expect.any(Map));
     });
 
     it("should handle unknown notify async record", async () => {

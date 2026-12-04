@@ -14,7 +14,7 @@ import { gdbBreakpoint } from "../../common/gdb-state-types";
 import { sendTextToClipboard } from "../utilities/Clipboard";
 import { mapBreakpointsToMarkers, SourceBreakpointMarker } from "./GdbSourceWindowModel";
 
-export type SourceBreakpointInteractions = {
+type SourceBreakpointInteractions = {
   setBreakpoints: (data: Map<string, gdbBreakpoint>) => void;
   updateBreakpointMarkers: () => void;
   onLoad: (editor: ace.Ace.Editor) => void;

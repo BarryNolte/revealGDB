@@ -7,7 +7,7 @@
 import { JSX, ReactNode } from "react";
 import { ToolWindowErrorBoundary } from "../Errors/ToolWindowErrorBoundary";
 
-export type ToolWindowContentProps = {
+type ToolWindowContentProps = {
   title: string;
   children: ReactNode;
 };
