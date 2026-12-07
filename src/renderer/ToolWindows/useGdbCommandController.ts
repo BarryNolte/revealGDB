@@ -95,6 +95,14 @@ function appendGdbMessage(
 /**
  * Performs appendGdbHtmlMessage as part of this module's internal workflow.
  *
+ * @remarks
+ * Security: The HTML parameter comes exclusively from the main process via IPC, specifically from
+ * GDB MI stream event handlers that format errors using `formatGeneralError()` and
+ * `formatFileReadError()` in src/main/utilities/html-error-formatter.ts. All user-controlled
+ * values (error messages, file paths) are properly HTML-escaped via `escapeHtml()` before being
+ * embedded in the HTML string. The HTML is generated internally and never includes untrusted
+ * external input, making innerHTML safe here.
+ *
  * @param outputRef - outputRef parameter.
  * @param shouldScrollRef - shouldScrollRef parameter.
  * @param pendingScrollRef - pendingScrollRef parameter.

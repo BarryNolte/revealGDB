@@ -95,6 +95,12 @@ export function logStartupDiagnostics(appSettings: SettingsLike): void {
 /**
  * Performs warm system fonts as part of this module's public API.
  *
+ * @remarks
+ * Security: The fontFile paths come exclusively from `getSystemFonts()`, which enumerates
+ * system font files from the OS font directories. Users cannot control which paths are
+ * enumerated, so path traversal attacks are not applicable here. The file paths originate
+ * from the operating system, not from user input or external data.
+ *
  * @param fontList - Map of keyed values consumed or updated by this operation.
  */
 export function warmSystemFonts(fontList: Map<string, string>): void {
@@ -122,22 +128,14 @@ export function maybeInstallDevTools(isDebug: boolean): void {
     return;
   }
 
-  void import("electron-devtools-installer")
+  void installDevToolsInternal();
+}
+
+/** @internal */
+export function installDevToolsInternal(): Promise<void> {
+  return import("electron-devtools-installer")
     .then((module) => {
-      const installExtension =
-        typeof module.default === "function"
-          ? module.default
-          : typeof module.installExtension === "function"
-            ? module.installExtension
-            : null;
-      const reactDevToolsId = module.REACT_DEVELOPER_TOOLS ?? module.default?.REACT_DEVELOPER_TOOLS;
-
-      if (!installExtension || !reactDevToolsId) {
-        debugLog("React DevTools installer unavailable in this Electron runtime.");
-        return null;
-      }
-
-      return (installExtension as typeof module.installExtension)(reactDevToolsId);
+      return processInstallerModule(module);
     })
     .then((name) => {
       if (name) {
@@ -147,6 +145,52 @@ export function maybeInstallDevTools(isDebug: boolean): void {
     .catch((err) => {
       console.warn("Failed to install React DevTools extension:", err);
     });
+}
+
+/** @internal */
+export function processInstallerModule(module: {
+  default?: unknown;
+  installExtension?: unknown;
+  REACT_DEVELOPER_TOOLS?: { id: string } | string;
+}): Promise<string | null | undefined> {
+  const installExtension =
+    typeof module.default === "function"
+      ? module.default
+      : typeof module.installExtension === "function"
+        ? module.installExtension
+        : null;
+
+  let reactDevToolsId: { id: string } | string | undefined = module.REACT_DEVELOPER_TOOLS;
+
+  if (!reactDevToolsId && typeof module.default === "object" && module.default !== null) {
+    const defaultObj = module.default as Record<string, unknown>;
+    const potentialId = defaultObj.REACT_DEVELOPER_TOOLS;
+    if (
+      typeof potentialId === "string" ||
+      (typeof potentialId === "object" && potentialId !== null && "id" in potentialId)
+    ) {
+      reactDevToolsId = potentialId as string | { id: string };
+    }
+  }
+
+  if (!installExtension || !reactDevToolsId) {
+    debugLog("React DevTools installer unavailable in this Electron runtime.");
+    return Promise.resolve(null);
+  }
+
+  return Promise.resolve(
+    (
+      installExtension as (id: string | { id: string }) => Promise<string | { name: string } | null>
+    )(reactDevToolsId),
+  ).then((result) => {
+    if (typeof result === "string") {
+      return result;
+    }
+    if (result === null) {
+      return null;
+    }
+    return result?.name ?? undefined;
+  });
 }
 
 /**

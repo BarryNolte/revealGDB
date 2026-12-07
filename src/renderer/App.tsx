@@ -139,7 +139,6 @@ import iconLocal from "./icons/icons8-local-48.png?asset";
 import iconSrc from "./icons/icons8-source-code-48.png?asset";
 import iconStack from "./icons/icons8-stack-48.png?asset";
 import iconThread from "./icons/icons8-thread-48.png?asset";
-//import { mapElectronWindowToWinPos } from "../main/mappers/window-pos-mapper.js";
 
 /* Application Version Info */
 /**

@@ -154,13 +154,6 @@ export class DockMenuConnector {
     return panel;
   }
 
-  // private ensurePanelDockedInRoot(displayName: string): void {
-  //   const panel = this.getPanelByDisplayName(displayName);
-  //   if (!panel.tabPage) {
-  //     this.dockManager.dockFill(this.dockManager.context.model.documentManagerNode, panel);
-  //   }
-  // }
-
   public hidePanel(displayName: string): void {
     const di = this.getDockPanelInfoByDisplayName(displayName);
     if (!di) {

@@ -461,21 +461,3 @@ export class LocalsContainer {
     return retVal;
   }
 }
-
-// Demo code showing usage of the LocalsContainer
-//console.log(`input: ${input}`);
-//console.log(`input length: ${input.length}`);
-//console.log("");
-
-// Parse the input and create the local variable tree
-//const lc = new LocalsContainer(input);
-// const lc = new LocalsContainer("{}");
-// console.log(lc.locals);
-
-// console.log("");
-// console.log("");
-
-// // Output the parsed structure in a readable JSON format
-// console.log("Locals in a tree structure:");
-// console.log(JSON.stringify(lc.locals, null, 2));
-// console.log("");

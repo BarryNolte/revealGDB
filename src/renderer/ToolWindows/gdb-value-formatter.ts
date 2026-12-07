@@ -22,7 +22,7 @@ type GdbValueNode =
   | { kind: "array"; items: GdbValueNode[] };
 
 /** Options for {@link formatGdbValueHtml}. */
-export interface GdbValueFormatOptions {
+interface GdbValueFormatOptions {
   /** Maximum array items to show before truncating with `…(N more)`. Default: `10`. */
   maxArrayItems?: number;
   /** Maximum nesting depth before eliding children as `{…}`. Default: `5`. */

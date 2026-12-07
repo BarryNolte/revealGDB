@@ -57,8 +57,26 @@ window.revealGdbBuild = {
   mode: __REVEALGDB_BUILD__,
 };
 
-let dockManager: DockManager;
+let dockManager: DockManager | undefined;
 let cleanupPanelTabContextMenu: (() => void) | undefined;
+
+// Export for testing defensive checks
+export function __getDockManager__() {
+  return dockManager;
+}
+
+export function __setDockManager__(manager: DockManager | undefined) {
+  dockManager = manager;
+}
+
+// Export for testing dockMenuConnector state
+export function __getDockMenuConnector__() {
+  return dockMenuConnector;
+}
+
+export function __setDockMenuConnector__(connector: DockMenuConnector | null) {
+  setDockMenuConnector(connector);
+}
 
 function registerAllPanels(connector: DockMenuConnector): void {
   connector.registerPanel(
@@ -186,7 +204,7 @@ function renderToolWindow({ id, title, icon, WindowComponent }: ToolWindowDefini
   );
 }
 
-function resizeDockManager(): void {
+export function resizeDockManager(): void {
   if (!dockManager) {
     return;
   }
@@ -208,7 +226,7 @@ function getSecondaryWindowLayoutIdFromLocation(): string | undefined {
   return layoutId && layoutId.length > 0 ? layoutId : undefined;
 }
 
-function resolveSavedSecondaryDockLayout(
+export function resolveSavedSecondaryDockLayout(
   gdb: GdbSettings,
   currentWindowTitle: string,
   layoutId?: string,
@@ -251,7 +269,7 @@ function resolveSavedSecondaryDockLayout(
   return undefined;
 }
 
-async function initializeDockManager(gdb: GdbSettings): Promise<void> {
+export async function initializeDockManager(gdb: GdbSettings): Promise<void> {
   const dockManagerElement = document.getElementById("revealDockManager")!;
   dockManager = new DockManager(dockManagerElement);
   dockManager.config.dialogRootElement = dockManagerElement;
@@ -287,7 +305,7 @@ async function initializeDockManager(gdb: GdbSettings): Promise<void> {
   resizeDockManager();
 }
 
-function handleResize() {
+export function handleResize() {
   if (!dockManager) {
     return;
   }
@@ -296,7 +314,7 @@ function handleResize() {
   window.dispatchEvent(new Event(SAVE_DOCK_LAYOUT));
 }
 
-function moveAllPanelsToMainWindow(): void {
+export function moveAllPanelsToMainWindow(): void {
   const panelTitles = getContainedPanelTitles(dockMenuConnector?.getPanelList() ?? []);
 
   if (panelTitles.length === 0) {

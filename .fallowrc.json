@@ -2,12 +2,14 @@
   // This file is JSONC: fallow reads these comments; generic JSON tools may not.
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "ignorePatterns": [
-    "**/docs/**",
-    "**/scripts/**",
+    "docs/**",
+    "scripts/**",
     "**/tests/**",
     "**/*.config.ts",
     "**/tools/**",
     "**/reports/**",
+    "analyze-coverage.js",
+    "check-coverage.js",
     "src/renderer/Components/**/editor-entry-form.*",
     "src/renderer/Components/HexEditor/common.ts"
   ],
@@ -34,7 +36,11 @@
     "istanbul-reports",
     "rollup-plugin-visualizer",
     "tslib",
-    "vite-plugin-istanbul"
+    "vite-plugin-istanbul",
+    "@hpcc-js/wasm-graphviz"
+  ],
+  "ignoreBinaries": [
+    "call"
   ],
   "duplicates": {
     // Hide pair-only clones; focus on widespread copy-paste

@@ -72,6 +72,7 @@ function loadCoverageInputs() {
 }
 
 function writeReports(coverageMap) {
+  removeDir(COVERAGE_DIR);
   ensureDir(COVERAGE_DIR);
 
   const context = libReport.createContext({

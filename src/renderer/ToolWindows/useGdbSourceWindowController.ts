@@ -321,7 +321,7 @@ export function useSourceTooltip(
   }, [editorRef, fullFilePathRef]);
 }
 
-export type GdbSourceWindowController = {
+type GdbSourceWindowController = {
   sourceState: SourceWindowState;
   mode: string;
   theme: string;

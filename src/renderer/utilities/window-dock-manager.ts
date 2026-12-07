@@ -1,5 +1,4 @@
 import { BrowserWindow } from "electron";
-//import { IPC_CHANNELS } from "../../common/ipc-contracts";
 
 export class WindowDockManager {
   // fallow-ignore-next-line unused-class-member
