@@ -6,7 +6,6 @@
  */
 
 const noLogging = !__REVEALGDB_DEBUG__;
-// const noLogging = true;
 
 /**
  * Emits a console log message only in debug builds.

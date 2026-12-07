@@ -68,7 +68,6 @@ export class MiExecAsyncHandler {
       this.rgxStoppedThreadsExtractor.exec(data)?.groups?.stoppedThreads || undefined;
     const core = this.rgxCoreExtractor.exec(data)?.groups?.core || undefined;
     const reason = this.rgxReasonExtractor.exec(data)?.groups?.reason || undefined;
-    // const fullname = this.rgxFrameFullname.exec(data)?.groups?.fullname ?? "";
 
     this.handleStoppedReason(reason, data, tid, stoppedThreads, core);
 
@@ -90,10 +89,6 @@ export class MiExecAsyncHandler {
       }
       case "end-stepping-range":
       case "breakpoint-hit": {
-        // const bph = this.rgxBphExtractor.exec(data);
-        // const disp = bph?.groups?.disp || undefined;
-        // const bphBkptno = bph?.groups?.bkptno || undefined;
-        // console.log(`ExecAsyncRecord (stopped): ${disp} ${bphBkptno}`);
         break;
       }
       case "exited-signalled":

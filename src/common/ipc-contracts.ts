@@ -226,7 +226,7 @@ export type NotifyMainCommand =
  * Maps each `NotifyMainCommand` to the shape of its `data` payload.
  * Use this map to derive typed `NotifyMainRequest` variants.
  */
-export type NotifyMainPayloadMap = {
+type NotifyMainPayloadMap = {
   "connect-selected-connection": { connection: NormalizedConnection };
   "cancel-connection": undefined;
   newWindow: { title?: string } | undefined;

@@ -73,22 +73,22 @@
 <body>
 <header>
   <h1>Code Complexity Report</h1>
-  <div class="meta">Generated: 12/4/2026, 10:58:20 AM &nbsp;&middot;&nbsp; Thresholds: warn &ge; 15, error &ge; 25 &nbsp;&middot;&nbsp; Test files excluded</div>
+  <div class="meta">Generated: 12/5/2026, 10:06:52 PM &nbsp;&middot;&nbsp; Thresholds: warn &ge; 15, error &ge; 25 &nbsp;&middot;&nbsp; Test files excluded</div>
 </header>
 <div class="summary-grid">
 
     <div class="summary-card">
       <h3>main</h3>
       <div class="stat-row"><span class="stat-label">Files</span><span class="stat-val">72</span></div>
-      <div class="stat-row"><span class="stat-label">Functions</span><span class="stat-val">661</span></div>
-      <div class="stat-row"><span class="stat-label">Avg CC</span><span class="stat-val">9.81</span></div>
+      <div class="stat-row"><span class="stat-label">Functions</span><span class="stat-val">664</span></div>
+      <div class="stat-row"><span class="stat-label">Avg CC</span><span class="stat-val">9.93</span></div>
       <div class="stat-row"><span class="stat-label">CC &ge; 25</span><span class="stat-val ">0</span></div>
       <div class="stat-row"><span class="stat-label">CC &ge; 15</span><span class="stat-val warn">3</span></div>
     </div>
     <div class="summary-card">
       <h3>renderer</h3>
       <div class="stat-row"><span class="stat-label">Files</span><span class="stat-val">66</span></div>
-      <div class="stat-row"><span class="stat-label">Functions</span><span class="stat-val">711</span></div>
+      <div class="stat-row"><span class="stat-label">Functions</span><span class="stat-val">715</span></div>
       <div class="stat-row"><span class="stat-label">Avg CC</span><span class="stat-val">10.29</span></div>
       <div class="stat-row"><span class="stat-label">CC &ge; 25</span><span class="stat-val ">0</span></div>
       <div class="stat-row"><span class="stat-label">CC &ge; 15</span><span class="stat-val ">0</span></div>
@@ -110,7 +110,7 @@
       <tbody>
         <tr>
           <td>main</td>
-          <td class="num warn">+2.2</td>
+          <td class="num warn">+2.32</td>
           <td class="num good">-2</td>
           <td class="num good">-2</td>
           <td class="num good">-2</td>
@@ -141,7 +141,7 @@
   </section>
 
   <section>
-    <h2>main <span class="badge">72 files &middot; 661 fns &middot; avg CC 9.81</span></h2>
+    <h2>main <span class="badge">72 files &middot; 664 fns &middot; avg CC 9.93</span></h2>
     <table class="file-table">
       <thead><tr><th>File</th><th class="num">File CC</th><th class="num">Max Fn CC</th><th class="num">Fns</th><th class="num">SLOC</th></tr></thead>
       <tbody>
@@ -752,13 +752,125 @@
             </td>
           </tr>
           <tr class="file-row " onclick="toggleDetail('fn-detail-3', this)">
-            <td><span class="expand-icon" id="icon-3">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/disasmParser.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/gdb-parsers/disasmParser.ts">mi-interface/gdb-parsers/disasmParser.ts</a></td>
+            <td><span class="expand-icon" id="icon-3">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/bootstrap.ts" onclick="event.stopPropagation()" title="src/main/bootstrap.ts">bootstrap.ts</a></td>
+            <td class="num">20</td>
+            <td class="num good">12</td>
+            <td class="num">16</td>
+            <td class="num">141</td>
+          </tr>
+          <tr class="fn-detail" id="fn-detail-3" style="display:none">
+            <td colspan="5">
+              <table class="fn-table">
+                <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
+                <tbody>
+              <tr>
+                <td class="fn-name">processInstallerModule</td>
+                <td class="num">line 151</td>
+                <td class="num good">12</td>
+                <td class="num">40</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 185</td>
+                <td class="num good">4</td>
+                <td class="num">9</td>
+              </tr>
+              <tr>
+                <td class="fn-name">applyDefaultSettings</td>
+                <td class="num">line 58</td>
+                <td class="num good">3</td>
+                <td class="num">17</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 109</td>
+                <td class="num good">2</td>
+                <td class="num">8</td>
+              </tr>
+              <tr>
+                <td class="fn-name">maybeInstallDevTools</td>
+                <td class="num">line 126</td>
+                <td class="num good">2</td>
+                <td class="num">6</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 140</td>
+                <td class="num good">2</td>
+                <td class="num">5</td>
+              </tr>
+              <tr>
+                <td class="fn-name">configureAppSettings</td>
+                <td class="num">line 43</td>
+                <td class="num good">1</td>
+                <td class="num">8</td>
+              </tr>
+              <tr>
+                <td class="fn-name">logStartupDiagnostics</td>
+                <td class="num">line 81</td>
+                <td class="num good">1</td>
+                <td class="num">12</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 86</td>
+                <td class="num good">1</td>
+                <td class="num">7</td>
+              </tr>
+              <tr>
+                <td class="fn-name">warmSystemFonts</td>
+                <td class="num">line 106</td>
+                <td class="num good">1</td>
+                <td class="num">14</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 107</td>
+                <td class="num good">1</td>
+                <td class="num">12</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 108</td>
+                <td class="num good">1</td>
+                <td class="num">10</td>
+              </tr>
+              <tr>
+                <td class="fn-name">installDevToolsInternal</td>
+                <td class="num">line 135</td>
+                <td class="num good">1</td>
+                <td class="num">14</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 137</td>
+                <td class="num good">1</td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
+                <td class="fn-name">&lt;anonymous&gt;</td>
+                <td class="num">line 145</td>
+                <td class="num good">1</td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
+                <td class="fn-name">collectVersionInfo</td>
+                <td class="num">line 201</td>
+                <td class="num good">1</td>
+                <td class="num">12</td>
+              </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-4', this)">
+            <td><span class="expand-icon" id="icon-4">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/disasmParser.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/gdb-parsers/disasmParser.ts">mi-interface/gdb-parsers/disasmParser.ts</a></td>
             <td class="num">11</td>
             <td class="num good">11</td>
             <td class="num">1</td>
             <td class="num">38</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-3" style="display:none">
+          <tr class="fn-detail" id="fn-detail-4" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -773,14 +885,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-4', this)">
-            <td><span class="expand-icon" id="icon-4">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts">mi-interface/gdb-parsers/maint-print-symbols-parser.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-5', this)">
+            <td><span class="expand-icon" id="icon-5">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts">mi-interface/gdb-parsers/maint-print-symbols-parser.ts</a></td>
             <td class="num">84</td>
             <td class="num good">11</td>
             <td class="num">21</td>
             <td class="num">338</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-4" style="display:none">
+          <tr class="fn-detail" id="fn-detail-5" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -915,14 +1027,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-5', this)">
-            <td><span class="expand-icon" id="icon-5">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-output-processor.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-output-processor.ts">mi-interface/mi-output-processor.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-6', this)">
+            <td><span class="expand-icon" id="icon-6">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-output-processor.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-output-processor.ts">mi-interface/mi-output-processor.ts</a></td>
             <td class="num">28</td>
             <td class="num good">11</td>
             <td class="num">17</td>
             <td class="num">170</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-5" style="display:none">
+          <tr class="fn-detail" id="fn-detail-6" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1033,14 +1145,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-6', this)">
-            <td><span class="expand-icon" id="icon-6">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-handler.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-result-handler.ts">mi-interface/mi-result-handler.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-7', this)">
+            <td><span class="expand-icon" id="icon-7">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-handler.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-result-handler.ts">mi-interface/mi-result-handler.ts</a></td>
             <td class="num">22</td>
             <td class="num good">10</td>
             <td class="num">10</td>
             <td class="num">148</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-6" style="display:none">
+          <tr class="fn-detail" id="fn-detail-7" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1109,14 +1221,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-7', this)">
-            <td><span class="expand-icon" id="icon-7">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/main.ts" onclick="event.stopPropagation()" title="src/main/main.ts">main.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-8', this)">
+            <td><span class="expand-icon" id="icon-8">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/main.ts" onclick="event.stopPropagation()" title="src/main/main.ts">main.ts</a></td>
             <td class="num">17</td>
             <td class="num good">8</td>
             <td class="num">27</td>
             <td class="num">175</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-7" style="display:none">
+          <tr class="fn-detail" id="fn-detail-8" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1287,14 +1399,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-8', this)">
-            <td><span class="expand-icon" id="icon-8">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/gdb-output-capture.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/gdb-parsers/gdb-output-capture.ts">mi-interface/gdb-parsers/gdb-output-capture.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-9', this)">
+            <td><span class="expand-icon" id="icon-9">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/gdb-output-capture.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/gdb-parsers/gdb-output-capture.ts">mi-interface/gdb-parsers/gdb-output-capture.ts</a></td>
             <td class="num">32</td>
             <td class="num good">8</td>
             <td class="num">21</td>
             <td class="num">210</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-8" style="display:none">
+          <tr class="fn-detail" id="fn-detail-9" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1429,21 +1541,21 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-9', this)">
-            <td><span class="expand-icon" id="icon-9">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-exec-handler.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-exec-handler.ts">mi-interface/mi-exec-handler.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-10', this)">
+            <td><span class="expand-icon" id="icon-10">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-exec-handler.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-exec-handler.ts">mi-interface/mi-exec-handler.ts</a></td>
             <td class="num">19</td>
             <td class="num good">8</td>
             <td class="num">6</td>
             <td class="num">96</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-9" style="display:none">
+          <tr class="fn-detail" id="fn-detail-10" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
                 <tbody>
               <tr>
                 <td class="fn-name">handleStoppedReason</td>
-                <td class="num">line 79</td>
+                <td class="num">line 78</td>
                 <td class="num good">8</td>
                 <td class="num">37</td>
               </tr>
@@ -1461,7 +1573,7 @@
               </tr>
               <tr>
                 <td class="fn-name">handleSignalStopped</td>
-                <td class="num">line 125</td>
+                <td class="num">line 120</td>
                 <td class="num good">3</td>
                 <td class="num">8</td>
               </tr>
@@ -1481,14 +1593,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-10', this)">
-            <td><span class="expand-icon" id="icon-10">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-notify-handler.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-notify-handler.ts">mi-interface/mi-notify-handler.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-11', this)">
+            <td><span class="expand-icon" id="icon-11">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-notify-handler.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-notify-handler.ts">mi-interface/mi-notify-handler.ts</a></td>
             <td class="num">60</td>
             <td class="num good">8</td>
             <td class="num">25</td>
             <td class="num">281</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-10" style="display:none">
+          <tr class="fn-detail" id="fn-detail-11" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1647,14 +1759,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-11', this)">
-            <td><span class="expand-icon" id="icon-11">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-strategies/asm-parsing-helpers.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-result-strategies/asm-parsing-helpers.ts">mi-interface/mi-result-strategies/asm-parsing-helpers.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-12', this)">
+            <td><span class="expand-icon" id="icon-12">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-strategies/asm-parsing-helpers.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-result-strategies/asm-parsing-helpers.ts">mi-interface/mi-result-strategies/asm-parsing-helpers.ts</a></td>
             <td class="num">9</td>
             <td class="num good">8</td>
             <td class="num">2</td>
             <td class="num">32</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-11" style="display:none">
+          <tr class="fn-detail" id="fn-detail-12" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1675,14 +1787,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-12', this)">
-            <td><span class="expand-icon" id="icon-12">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/app-settings.ts" onclick="event.stopPropagation()" title="src/main/app-settings.ts">app-settings.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-13', this)">
+            <td><span class="expand-icon" id="icon-13">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/app-settings.ts" onclick="event.stopPropagation()" title="src/main/app-settings.ts">app-settings.ts</a></td>
             <td class="num">21</td>
             <td class="num good">7</td>
             <td class="num">17</td>
             <td class="num">144</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-12" style="display:none">
+          <tr class="fn-detail" id="fn-detail-13" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1793,14 +1905,14 @@
               </table>
             </td>
           </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-13', this)">
-            <td><span class="expand-icon" id="icon-13">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-strategies/threads-result-strategy.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-result-strategies/threads-result-strategy.ts">mi-interface/mi-result-strategies/threads-result-strategy.ts</a></td>
+          <tr class="file-row " onclick="toggleDetail('fn-detail-14', this)">
+            <td><span class="expand-icon" id="icon-14">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-strategies/threads-result-strategy.ts" onclick="event.stopPropagation()" title="src/main/mi-interface/mi-result-strategies/threads-result-strategy.ts">mi-interface/mi-result-strategies/threads-result-strategy.ts</a></td>
             <td class="num">9</td>
             <td class="num good">7</td>
             <td class="num">3</td>
             <td class="num">37</td>
           </tr>
-          <tr class="fn-detail" id="fn-detail-13" style="display:none">
+          <tr class="fn-detail" id="fn-detail-14" style="display:none">
             <td colspan="5">
               <table class="fn-table">
                 <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
@@ -1822,100 +1934,6 @@
                 <td class="num">line 27</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
-              </tr>
-                </tbody>
-              </table>
-            </td>
-          </tr>
-          <tr class="file-row " onclick="toggleDetail('fn-detail-14', this)">
-            <td><span class="expand-icon" id="icon-14">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/bootstrap.ts" onclick="event.stopPropagation()" title="src/main/bootstrap.ts">bootstrap.ts</a></td>
-            <td class="num">11</td>
-            <td class="num good">6</td>
-            <td class="num">13</td>
-            <td class="num">109</td>
-          </tr>
-          <tr class="fn-detail" id="fn-detail-14" style="display:none">
-            <td colspan="5">
-              <table class="fn-table">
-                <thead><tr><th>Function</th><th class="num">Location</th><th class="num">CC</th><th class="num">SLOC</th></tr></thead>
-                <tbody>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 126</td>
-                <td class="num good">6</td>
-                <td class="num">14</td>
-              </tr>
-              <tr>
-                <td class="fn-name">applyDefaultSettings</td>
-                <td class="num">line 58</td>
-                <td class="num good">3</td>
-                <td class="num">17</td>
-              </tr>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 103</td>
-                <td class="num good">2</td>
-                <td class="num">8</td>
-              </tr>
-              <tr>
-                <td class="fn-name">maybeInstallDevTools</td>
-                <td class="num">line 120</td>
-                <td class="num good">2</td>
-                <td class="num">28</td>
-              </tr>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 142</td>
-                <td class="num good">2</td>
-                <td class="num">5</td>
-              </tr>
-              <tr>
-                <td class="fn-name">configureAppSettings</td>
-                <td class="num">line 43</td>
-                <td class="num good">1</td>
-                <td class="num">8</td>
-              </tr>
-              <tr>
-                <td class="fn-name">logStartupDiagnostics</td>
-                <td class="num">line 81</td>
-                <td class="num good">1</td>
-                <td class="num">12</td>
-              </tr>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 86</td>
-                <td class="num good">1</td>
-                <td class="num">7</td>
-              </tr>
-              <tr>
-                <td class="fn-name">warmSystemFonts</td>
-                <td class="num">line 100</td>
-                <td class="num good">1</td>
-                <td class="num">14</td>
-              </tr>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 101</td>
-                <td class="num good">1</td>
-                <td class="num">12</td>
-              </tr>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 102</td>
-                <td class="num good">1</td>
-                <td class="num">10</td>
-              </tr>
-              <tr>
-                <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 147</td>
-                <td class="num good">1</td>
-                <td class="num">3</td>
-              </tr>
-              <tr>
-                <td class="fn-name">collectVersionInfo</td>
-                <td class="num">line 157</td>
-                <td class="num good">1</td>
-                <td class="num">12</td>
               </tr>
                 </tbody>
               </table>
@@ -2591,7 +2609,7 @@
               </tr>
               <tr>
                 <td class="fn-name">End</td>
-                <td class="num">line 120</td>
+                <td class="num">line 119</td>
                 <td class="num good">2</td>
                 <td class="num">3</td>
               </tr>
@@ -2603,55 +2621,55 @@
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 62</td>
+                <td class="num">line 61</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 66</td>
+                <td class="num">line 65</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 70</td>
+                <td class="num">line 69</td>
                 <td class="num good">1</td>
                 <td class="num">4</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 75</td>
+                <td class="num">line 74</td>
                 <td class="num good">1</td>
                 <td class="num">4</td>
               </tr>
               <tr>
                 <td class="fn-name">Send</td>
-                <td class="num">line 91</td>
+                <td class="num">line 90</td>
                 <td class="num good">1</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 93</td>
+                <td class="num">line 92</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">SendRaw</td>
-                <td class="num">line 104</td>
+                <td class="num">line 103</td>
                 <td class="num good">1</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 106</td>
+                <td class="num">line 105</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">IsRunning</td>
-                <td class="num">line 132</td>
+                <td class="num">line 131</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
@@ -4459,19 +4477,19 @@
                 <tbody>
               <tr>
                 <td class="fn-name">debugLog</td>
-                <td class="num">line 16</td>
+                <td class="num">line 15</td>
                 <td class="num good">2</td>
                 <td class="num">6</td>
               </tr>
               <tr>
                 <td class="fn-name">debugLogLines</td>
-                <td class="num">line 29</td>
+                <td class="num">line 28</td>
                 <td class="num good">2</td>
                 <td class="num">8</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 34</td>
+                <td class="num">line 33</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
@@ -5267,7 +5285,7 @@
     </table>
   </section>
   <section>
-    <h2>renderer <span class="badge">66 files &middot; 711 fns &middot; avg CC 10.29</span></h2>
+    <h2>renderer <span class="badge">66 files &middot; 715 fns &middot; avg CC 10.29</span></h2>
     <table class="file-table">
       <thead><tr><th>File</th><th class="num">File CC</th><th class="num">Max Fn CC</th><th class="num">Fns</th><th class="num">SLOC</th></tr></thead>
       <tbody>
@@ -5375,8 +5393,8 @@
             <td><span class="expand-icon" id="icon-73">&#9654;</span> <a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/secondary.tsx" onclick="event.stopPropagation()" title="src/renderer/secondary.tsx">secondary.tsx</a></td>
             <td class="num">33</td>
             <td class="num good">13</td>
-            <td class="num">21</td>
-            <td class="num">348</td>
+            <td class="num">25</td>
+            <td class="num">360</td>
           </tr>
           <tr class="fn-detail" id="fn-detail-73" style="display:none">
             <td colspan="5">
@@ -5385,127 +5403,151 @@
                 <tbody>
               <tr>
                 <td class="fn-name">resolveSavedSecondaryDockLayout</td>
-                <td class="num">line 211</td>
+                <td class="num">line 229</td>
                 <td class="num good">13</td>
                 <td class="num">37</td>
               </tr>
               <tr>
                 <td class="fn-name">initializeDockManager</td>
-                <td class="num">line 254</td>
+                <td class="num">line 272</td>
                 <td class="num good">5</td>
                 <td class="num">31</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 325</td>
+                <td class="num">line 343</td>
                 <td class="num good">4</td>
                 <td class="num">13</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 340</td>
+                <td class="num">line 358</td>
                 <td class="num good">4</td>
                 <td class="num">8</td>
               </tr>
               <tr>
                 <td class="fn-name">getSecondaryWindowLayoutIdFromLocation</td>
-                <td class="num">line 206</td>
+                <td class="num">line 224</td>
                 <td class="num good">3</td>
                 <td class="num">4</td>
               </tr>
               <tr>
                 <td class="fn-name">moveAllPanelsToMainWindow</td>
-                <td class="num">line 299</td>
+                <td class="num">line 317</td>
                 <td class="num good">3</td>
                 <td class="num">14</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 352</td>
+                <td class="num">line 370</td>
                 <td class="num good">3</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">resizeDockManager</td>
-                <td class="num">line 189</td>
+                <td class="num">line 207</td>
                 <td class="num good">2</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">handleResize</td>
-                <td class="num">line 290</td>
+                <td class="num">line 308</td>
                 <td class="num good">2</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 319</td>
+                <td class="num">line 337</td>
                 <td class="num good">2</td>
                 <td class="num">5</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 404</td>
+                <td class="num">line 422</td>
                 <td class="num good">2</td>
                 <td class="num">13</td>
               </tr>
               <tr>
+                <td class="fn-name">__getDockManager__</td>
+                <td class="num">line 64</td>
+                <td class="num good">1</td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
+                <td class="fn-name">__setDockManager__</td>
+                <td class="num">line 68</td>
+                <td class="num good">1</td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
+                <td class="fn-name">__getDockMenuConnector__</td>
+                <td class="num">line 73</td>
+                <td class="num good">1</td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
+                <td class="fn-name">__setDockMenuConnector__</td>
+                <td class="num">line 77</td>
+                <td class="num good">1</td>
+                <td class="num">3</td>
+              </tr>
+              <tr>
                 <td class="fn-name">registerAllPanels</td>
-                <td class="num">line 63</td>
+                <td class="num">line 81</td>
                 <td class="num good">1</td>
                 <td class="num">51</td>
               </tr>
               <tr>
                 <td class="fn-name">renderToolWindow</td>
-                <td class="num">line 179</td>
+                <td class="num">line 197</td>
                 <td class="num good">1</td>
                 <td class="num">9</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 303</td>
+                <td class="num">line 321</td>
                 <td class="num good">1</td>
                 <td class="num">1</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 307</td>
+                <td class="num">line 325</td>
                 <td class="num good">1</td>
                 <td class="num">6</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 314</td>
+                <td class="num">line 332</td>
                 <td class="num good">1</td>
                 <td class="num">1</td>
               </tr>
               <tr>
                 <td class="fn-name">SecondaryWindow</td>
-                <td class="num">line 317</td>
+                <td class="num">line 335</td>
                 <td class="num good">1</td>
                 <td class="num">48</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 318</td>
+                <td class="num">line 336</td>
                 <td class="num good">1</td>
                 <td class="num">38</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 339</td>
+                <td class="num">line 357</td>
                 <td class="num good">1</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 371</td>
+                <td class="num">line 389</td>
                 <td class="num good">1</td>
                 <td class="num">4</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 380</td>
+                <td class="num">line 398</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
@@ -6121,49 +6163,49 @@
                 <tbody>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 503</td>
+                <td class="num">line 502</td>
                 <td class="num good">8</td>
                 <td class="num">25</td>
               </tr>
               <tr>
                 <td class="fn-name">initializeDockManager</td>
-                <td class="num">line 298</td>
+                <td class="num">line 297</td>
                 <td class="num good">5</td>
                 <td class="num">33</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 541</td>
+                <td class="num">line 540</td>
                 <td class="num good">4</td>
                 <td class="num">6</td>
               </tr>
               <tr>
                 <td class="fn-name">handleResize</td>
-                <td class="num">line 158</td>
+                <td class="num">line 157</td>
                 <td class="num good">3</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">handleAppChange</td>
-                <td class="num">line 172</td>
+                <td class="num">line 171</td>
                 <td class="num good">2</td>
                 <td class="num">6</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 530</td>
+                <td class="num">line 529</td>
                 <td class="num good">2</td>
                 <td class="num">5</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 554</td>
+                <td class="num">line 553</td>
                 <td class="num good">2</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 598</td>
+                <td class="num">line 597</td>
                 <td class="num good">2</td>
                 <td class="num">14</td>
               </tr>
@@ -6283,91 +6325,91 @@
               </tr>
               <tr>
                 <td class="fn-name">resizeDockManager</td>
-                <td class="num">line 150</td>
+                <td class="num">line 149</td>
                 <td class="num good">1</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">setupLayoutListeners</td>
-                <td class="num">line 185</td>
+                <td class="num">line 184</td>
                 <td class="num good">1</td>
                 <td class="num">12</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 187</td>
+                <td class="num">line 186</td>
                 <td class="num good">1</td>
                 <td class="num">4</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 191</td>
+                <td class="num">line 190</td>
                 <td class="num good">1</td>
                 <td class="num">4</td>
               </tr>
               <tr>
                 <td class="fn-name">registerAllPanels</td>
-                <td class="num">line 204</td>
+                <td class="num">line 203</td>
                 <td class="num good">1</td>
                 <td class="num">51</td>
               </tr>
               <tr>
                 <td class="fn-name">createDefaultLayout</td>
-                <td class="num">line 271</td>
+                <td class="num">line 270</td>
                 <td class="num good">1</td>
                 <td class="num">23</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 285</td>
+                <td class="num">line 284</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">renderToolWindow</td>
-                <td class="num">line 403</td>
+                <td class="num">line 402</td>
                 <td class="num good">1</td>
                 <td class="num">9</td>
               </tr>
               <tr>
                 <td class="fn-name">DockLayout</td>
-                <td class="num">line 418</td>
+                <td class="num">line 417</td>
                 <td class="num good">1</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">AppDialogs</td>
-                <td class="num">line 450</td>
+                <td class="num">line 449</td>
                 <td class="num good">1</td>
                 <td class="num">30</td>
               </tr>
               <tr>
                 <td class="fn-name">App</td>
-                <td class="num">line 489</td>
+                <td class="num">line 488</td>
                 <td class="num good">1</td>
                 <td class="num">78</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 497</td>
+                <td class="num">line 496</td>
                 <td class="num good">1</td>
                 <td class="num">54</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 498</td>
+                <td class="num">line 497</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 540</td>
+                <td class="num">line 539</td>
                 <td class="num good">1</td>
                 <td class="num">8</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 586</td>
+                <td class="num">line 585</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
@@ -7307,13 +7349,13 @@
                 <tbody>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 320</td>
+                <td class="num">line 328</td>
                 <td class="num good">6</td>
                 <td class="num">16</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 401</td>
+                <td class="num">line 409</td>
                 <td class="num good">6</td>
                 <td class="num">12</td>
               </tr>
@@ -7325,7 +7367,7 @@
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 264</td>
+                <td class="num">line 272</td>
                 <td class="num good">5</td>
                 <td class="num">12</td>
               </tr>
@@ -7337,31 +7379,31 @@
               </tr>
               <tr>
                 <td class="fn-name">appendGdbHtmlMessage</td>
-                <td class="num">line 106</td>
+                <td class="num">line 114</td>
                 <td class="num good">4</td>
                 <td class="num">18</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 346</td>
+                <td class="num">line 354</td>
                 <td class="num good">4</td>
                 <td class="num">13</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 150</td>
+                <td class="num">line 158</td>
                 <td class="num good">3</td>
                 <td class="num">5</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 156</td>
+                <td class="num">line 164</td>
                 <td class="num good">3</td>
                 <td class="num">12</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 287</td>
+                <td class="num">line 295</td>
                 <td class="num good">3</td>
                 <td class="num">8</td>
               </tr>
@@ -7379,127 +7421,127 @@
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 139</td>
+                <td class="num">line 147</td>
                 <td class="num good">2</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 255</td>
+                <td class="num">line 263</td>
                 <td class="num good">2</td>
                 <td class="num">44</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 297</td>
+                <td class="num">line 305</td>
                 <td class="num good">2</td>
                 <td class="num">5</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 337</td>
+                <td class="num">line 345</td>
                 <td class="num good">2</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 414</td>
+                <td class="num">line 422</td>
                 <td class="num good">2</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 424</td>
+                <td class="num">line 432</td>
                 <td class="num good">2</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">useGdbCommandHistory</td>
-                <td class="num">line 134</td>
+                <td class="num">line 142</td>
                 <td class="num good">1</td>
                 <td class="num">34</td>
               </tr>
               <tr>
                 <td class="fn-name">subscribeMessageChannels</td>
-                <td class="num">line 185</td>
+                <td class="num">line 193</td>
                 <td class="num good">1</td>
                 <td class="num">46</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 187</td>
+                <td class="num">line 195</td>
                 <td class="num good">1</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 197</td>
+                <td class="num">line 205</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 200</td>
+                <td class="num">line 208</td>
                 <td class="num good">1</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 210</td>
+                <td class="num">line 218</td>
                 <td class="num good">1</td>
                 <td class="num">10</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 220</td>
+                <td class="num">line 228</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 223</td>
+                <td class="num">line 231</td>
                 <td class="num good">1</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">useGdbSubscriptions</td>
-                <td class="num">line 245</td>
+                <td class="num">line 253</td>
                 <td class="num good">1</td>
                 <td class="num">55</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 256</td>
+                <td class="num">line 264</td>
                 <td class="num good">1</td>
                 <td class="num">6</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 258</td>
+                <td class="num">line 266</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">useGdbKeyboardHandlers</td>
-                <td class="num">line 313</td>
+                <td class="num">line 321</td>
                 <td class="num good">1</td>
                 <td class="num">48</td>
               </tr>
               <tr>
                 <td class="fn-name">useGdbCommandController</td>
-                <td class="num">line 370</td>
+                <td class="num">line 378</td>
                 <td class="num good">1</td>
                 <td class="num">75</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 422</td>
+                <td class="num">line 430</td>
                 <td class="num good">1</td>
                 <td class="num">1</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 432</td>
+                <td class="num">line 440</td>
                 <td class="num good">1</td>
                 <td class="num">4</td>
               </tr>
@@ -8621,7 +8663,7 @@
               </tr>
               <tr>
                 <td class="fn-name">showPanel</td>
-                <td class="num">line 186</td>
+                <td class="num">line 179</td>
                 <td class="num good">5</td>
                 <td class="num">19</td>
               </tr>
@@ -8633,7 +8675,7 @@
               </tr>
               <tr>
                 <td class="fn-name">hidePanel</td>
-                <td class="num">line 164</td>
+                <td class="num">line 157</td>
                 <td class="num good">4</td>
                 <td class="num">21</td>
               </tr>
@@ -8657,13 +8699,13 @@
               </tr>
               <tr>
                 <td class="fn-name">isVisible</td>
-                <td class="num">line 213</td>
+                <td class="num">line 206</td>
                 <td class="num good">2</td>
                 <td class="num">7</td>
               </tr>
               <tr>
                 <td class="fn-name">activatePanel</td>
-                <td class="num">line 226</td>
+                <td class="num">line 219</td>
                 <td class="num good">2</td>
                 <td class="num">6</td>
               </tr>
@@ -10491,37 +10533,37 @@
                 <tbody>
               <tr>
                 <td class="fn-name">constructor</td>
-                <td class="num">line 11</td>
+                <td class="num">line 10</td>
                 <td class="num good">1</td>
                 <td class="num">2</td>
               </tr>
               <tr>
                 <td class="fn-name">setMainWindow</td>
-                <td class="num">line 16</td>
+                <td class="num">line 15</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">getMainWindow</td>
-                <td class="num">line 21</td>
+                <td class="num">line 20</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">addSecondaryWindow</td>
-                <td class="num">line 26</td>
+                <td class="num">line 25</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">deleteSecondaryWindow</td>
-                <td class="num">line 31</td>
+                <td class="num">line 30</td>
                 <td class="num good">1</td>
                 <td class="num">3</td>
               </tr>
               <tr>
                 <td class="fn-name">&lt;anonymous&gt;</td>
-                <td class="num">line 32</td>
+                <td class="num">line 31</td>
                 <td class="num good">1</td>
                 <td class="num">1</td>
               </tr>
@@ -10890,13 +10932,21 @@
         <tr>
           <td class="num rank">6</td>
           <td class="fn-name">resolveSavedSecondaryDockLayout</td>
-          <td class="file-cell" title="src/renderer/secondary.tsx"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/secondary.tsx:211">secondary.tsx</a>:211</td>
+          <td class="file-cell" title="src/renderer/secondary.tsx"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/secondary.tsx:229">secondary.tsx</a>:229</td>
           <td>renderer</td>
           <td class="num good">13</td>
           <td class="num">37</td>
         </tr>
         <tr>
           <td class="num rank">7</td>
+          <td class="fn-name">processInstallerModule</td>
+          <td class="file-cell" title="src/main/bootstrap.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/bootstrap.ts:151">bootstrap.ts</a>:151</td>
+          <td>main</td>
+          <td class="num good">12</td>
+          <td class="num">40</td>
+        </tr>
+        <tr>
+          <td class="num rank">8</td>
           <td class="fn-name">restoreSavedSecondaryWindows</td>
           <td class="file-cell" title="src/main/multi-window-hub.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/multi-window-hub.ts:115">multi-window-hub.ts</a>:115</td>
           <td>main</td>
@@ -10904,7 +10954,7 @@
           <td class="num">45</td>
         </tr>
         <tr>
-          <td class="num rank">8</td>
+          <td class="num rank">9</td>
           <td class="fn-name">applySettingsToRefs</td>
           <td class="file-cell" title="src/renderer/Dialogs/Settings.tsx"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/Dialogs/Settings.tsx:346">Dialogs/Settings.tsx</a>:346</td>
           <td>renderer</td>
@@ -10912,7 +10962,7 @@
           <td class="num">14</td>
         </tr>
         <tr>
-          <td class="num rank">9</td>
+          <td class="num rank">10</td>
           <td class="fn-name">parseDisasmTokens</td>
           <td class="file-cell" title="src/main/mi-interface/gdb-parsers/disasmParser.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/disasmParser.ts:26">mi-interface/gdb-parsers/disasmParser.ts</a>:26</td>
           <td>main</td>
@@ -10920,7 +10970,7 @@
           <td class="num">36</td>
         </tr>
         <tr>
-          <td class="num rank">10</td>
+          <td class="num rank">11</td>
           <td class="fn-name">parseBlockvector</td>
           <td class="file-cell" title="src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts:114">mi-interface/gdb-parsers/maint-print-symbols-parser.ts</a>:114</td>
           <td>main</td>
@@ -10928,7 +10978,7 @@
           <td class="num">50</td>
         </tr>
         <tr>
-          <td class="num rank">11</td>
+          <td class="num rank">12</td>
           <td class="fn-name">parseRawOutput</td>
           <td class="file-cell" title="src/main/mi-interface/mi-output-processor.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-output-processor.ts:148">mi-interface/mi-output-processor.ts</a>:148</td>
           <td>main</td>
@@ -10936,7 +10986,7 @@
           <td class="num">39</td>
         </tr>
         <tr>
-          <td class="num rank">12</td>
+          <td class="num rank">13</td>
           <td class="fn-name">extractFieldNames</td>
           <td class="file-cell" title="src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts:292">mi-interface/gdb-parsers/maint-print-symbols-parser.ts</a>:292</td>
           <td>main</td>
@@ -10944,7 +10994,7 @@
           <td class="num">22</td>
         </tr>
         <tr>
-          <td class="num rank">13</td>
+          <td class="num rank">14</td>
           <td class="fn-name">handleDone</td>
           <td class="file-cell" title="src/main/mi-interface/mi-result-handler.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/mi-result-handler.ts:80">mi-interface/mi-result-handler.ts</a>:80</td>
           <td>main</td>
@@ -10952,7 +11002,7 @@
           <td class="num">32</td>
         </tr>
         <tr>
-          <td class="num rank">14</td>
+          <td class="num rank">15</td>
           <td class="fn-name">normalizeConnectionForStorage</td>
           <td class="file-cell" title="src/renderer/Dialogs/connectionManagerModel.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/Dialogs/connectionManagerModel.ts:268">Dialogs/connectionManagerModel.ts</a>:268</td>
           <td>renderer</td>
@@ -10960,7 +11010,7 @@
           <td class="num">23</td>
         </tr>
         <tr>
-          <td class="num rank">15</td>
+          <td class="num rank">16</td>
           <td class="fn-name">splitTopLevel</td>
           <td class="file-cell" title="src/renderer/ToolWindows/gdb-value-formatter.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/ToolWindows/gdb-value-formatter.ts:80">ToolWindows/gdb-value-formatter.ts</a>:80</td>
           <td>renderer</td>
@@ -10968,7 +11018,7 @@
           <td class="num">29</td>
         </tr>
         <tr>
-          <td class="num rank">16</td>
+          <td class="num rank">17</td>
           <td class="fn-name">applySavedSecondaryWindowTitle</td>
           <td class="file-cell" title="src/main/ipc/commands.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/ipc/commands.ts:130">ipc/commands.ts</a>:130</td>
           <td>main</td>
@@ -10976,7 +11026,7 @@
           <td class="num">19</td>
         </tr>
         <tr>
-          <td class="num rank">17</td>
+          <td class="num rank">18</td>
           <td class="fn-name">refreshDebuggerDataAfterPanelMove</td>
           <td class="file-cell" title="src/main/ipc/commands.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/ipc/commands.ts:327">ipc/commands.ts</a>:327</td>
           <td>main</td>
@@ -10984,7 +11034,7 @@
           <td class="num">23</td>
         </tr>
         <tr>
-          <td class="num rank">18</td>
+          <td class="num rank">19</td>
           <td class="fn-name">processSemicolonToken</td>
           <td class="file-cell" title="src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/maint-print-symbols-parser.ts:191">mi-interface/gdb-parsers/maint-print-symbols-parser.ts</a>:191</td>
           <td>main</td>
@@ -10992,7 +11042,7 @@
           <td class="num">20</td>
         </tr>
         <tr>
-          <td class="num rank">19</td>
+          <td class="num rank">20</td>
           <td class="fn-name">resolveKeyAction</td>
           <td class="file-cell" title="src/renderer/Components/HexEditor/HexEditorKeymap.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/Components/HexEditor/HexEditorKeymap.ts:30">Components/HexEditor/HexEditorKeymap.ts</a>:30</td>
           <td>renderer</td>
@@ -11000,7 +11050,7 @@
           <td class="num">23</td>
         </tr>
         <tr>
-          <td class="num rank">20</td>
+          <td class="num rank">21</td>
           <td class="fn-name">&lt;anonymous&gt;</td>
           <td class="file-cell" title="src/renderer/ToolWindows/GdbDisassemblerLineModel.tsx"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/ToolWindows/GdbDisassemblerLineModel.tsx:145">ToolWindows/GdbDisassemblerLineModel.tsx</a>:145</td>
           <td>renderer</td>
@@ -11008,7 +11058,7 @@
           <td class="num">36</td>
         </tr>
         <tr>
-          <td class="num rank">21</td>
+          <td class="num rank">22</td>
           <td class="fn-name">&lt;anonymous&gt;</td>
           <td class="file-cell" title="src/renderer/ToolWindows/useSourceBreakpointInteractions.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/ToolWindows/useSourceBreakpointInteractions.ts:116">ToolWindows/useSourceBreakpointInteractions.ts</a>:116</td>
           <td>renderer</td>
@@ -11016,7 +11066,7 @@
           <td class="num">46</td>
         </tr>
         <tr>
-          <td class="num rank">22</td>
+          <td class="num rank">23</td>
           <td class="fn-name">&lt;anonymous&gt;</td>
           <td class="file-cell" title="src/renderer/ToolWindows/useSourceBreakpointInteractions.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/renderer/ToolWindows/useSourceBreakpointInteractions.ts:184">ToolWindows/useSourceBreakpointInteractions.ts</a>:184</td>
           <td>renderer</td>
@@ -11024,7 +11074,7 @@
           <td class="num">39</td>
         </tr>
         <tr>
-          <td class="num rank">23</td>
+          <td class="num rank">24</td>
           <td class="fn-name">handleMovePanelToWindow</td>
           <td class="file-cell" title="src/main/ipc/commands.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/ipc/commands.ts:286">ipc/commands.ts</a>:286</td>
           <td>main</td>
@@ -11032,20 +11082,12 @@
           <td class="num">28</td>
         </tr>
         <tr>
-          <td class="num rank">24</td>
+          <td class="num rank">25</td>
           <td class="fn-name">isSelectedConnection</td>
           <td class="file-cell" title="src/main/main.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/main.ts:100">main.ts</a>:100</td>
           <td>main</td>
           <td class="num good">8</td>
           <td class="num">13</td>
-        </tr>
-        <tr>
-          <td class="num rank">25</td>
-          <td class="fn-name">&lt;anonymous&gt;</td>
-          <td class="file-cell" title="src/main/mi-interface/gdb-parsers/gdb-output-capture.ts"><a href="vscode://file/C:/Users/barry/Documents/Projects/revealGDB/src/main/mi-interface/gdb-parsers/gdb-output-capture.ts:203">mi-interface/gdb-parsers/gdb-output-capture.ts</a>:203</td>
-          <td>main</td>
-          <td class="num good">8</td>
-          <td class="num">23</td>
         </tr>
     </tbody>
   </table>

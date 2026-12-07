@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "timestamp": "2026-12-04T18:57:56.928Z",
-  "commit": "21eca2def37473f21d7c75c0fb7d91cc83bd2c47",
-  "shortCommit": "21eca2de",
-  "parentCommit": "21eca2def37473f21d7c75c0fb7d91cc83bd2c47",
+  "timestamp": "2026-12-06T06:05:54.981Z",
+  "commit": "0fd176330828bac8f5bde1abe7dc6acbf0e10f19",
+  "shortCommit": "0fd17633",
+  "parentCommit": "0fd176330828bac8f5bde1abe7dc6acbf0e10f19",
   "sampleCount": 5,
   "timeoutMs": 30000,
   "thresholds": {
@@ -12,231 +12,233 @@
   },
   "metrics": {
     "app.ready": {
-      "medianMs": 47,
-      "minMs": 44,
-      "maxMs": 68,
+      "medianMs": 61,
+      "minMs": 47,
+      "maxMs": 122,
       "samples": [
-        44,
-        46,
         47,
-        53,
-        68
+        52,
+        61,
+        79,
+        122
       ]
     },
     "main-window-created": {
-      "medianMs": 220,
-      "minMs": 199,
-      "maxMs": 298,
+      "medianMs": 243,
+      "minMs": 197,
+      "maxMs": 357,
       "samples": [
-        199,
-        201,
-        220,
-        291,
-        298
+        197,
+        232,
+        243,
+        246,
+        357
       ]
     },
     "main-window-load-started": {
-      "medianMs": 236,
-      "minMs": 214,
-      "maxMs": 309,
+      "medianMs": 253,
+      "minMs": 209,
+      "maxMs": 373,
       "samples": [
-        214,
-        223,
-        236,
-        309,
-        309
+        209,
+        244,
+        253,
+        253,
+        373
       ]
     },
     "gdb-interface-created": {
-      "medianMs": 238,
-      "minMs": 216,
-      "maxMs": 312,
+      "medianMs": 254,
+      "minMs": 211,
+      "maxMs": 375,
       "samples": [
-        216,
-        225,
-        238,
-        311,
-        312
+        211,
+        246,
+        254,
+        254,
+        375
       ]
     },
     "main-window-ready-to-show": {
-      "medianMs": 576,
-      "minMs": 537,
-      "maxMs": 4065,
+      "medianMs": 596,
+      "minMs": 529,
+      "maxMs": 4263,
       "samples": [
-        537,
-        546,
-        576,
-        636,
-        4065
+        529,
+        577,
+        596,
+        702,
+        4263
       ]
     },
     "main-window-shown": {
-      "medianMs": 629,
-      "minMs": 588,
-      "maxMs": 4125,
+      "medianMs": 650,
+      "minMs": 593,
+      "maxMs": 4396,
       "samples": [
-        588,
-        600,
-        629,
-        681,
-        4125
+        593,
+        646,
+        650,
+        759,
+        4396
       ]
     }
   },
   "samples": [
     {
       "milestones": {
-        "app.ready": 68,
-        "main-window-created": 298,
-        "main-window-load-started": 309,
-        "gdb-interface-created": 311,
-        "main-window-ready-to-show": 4065,
-        "main-window-shown": 4125
+        "app.ready": 61,
+        "main-window-created": 246,
+        "main-window-load-started": 253,
+        "gdb-interface-created": 254,
+        "main-window-ready-to-show": 4263,
+        "main-window-shown": 4396
       },
       "rawLines": [
         "npm notice run revealgdb@0.9.2-3fca6d1 start",
         "npm notice run electron . --remote-debugging-port=9222",
-        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/1080903b-3d8c-4cbc-8b2b-6dc29adf09bc",
-        "[startup] app.ready: 68ms",
+        "[startup] app.ready: 61ms",
+        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/b7e5c423-a9e2-472a-9ea9-b064ef172543",
         "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
         "Display: (2560 x 1600)",
         "Display: (4096 x 2160)",
-        "[startup] main-window-created: 298ms",
-        "[startup] main-window-load-started: 309ms",
-        "[startup] gdb-interface-created: 311ms",
-        "[23332:1204/105731.185:ERROR:CONSOLE:1] \"Request Autofill.enable failed. {\"code\":-32601,\"message\":\"'Autofill.enable' wasn't found\"}\", source: devtools://devtools/bundled/core/protocol_client/protocol_client.js (1)",
-        "[23332:1204/105731.185:ERROR:CONSOLE:1] \"Request Autofill.setAddresses failed. {\"code\":-32601,\"message\":\"'Autofill.setAddresses' wasn't found\"}\", source: devtools://devtools/bundled/core/protocol_client/protocol_client.js (1)",
+        "[startup] main-window-created: 246ms",
+        "[startup] main-window-load-started: 253ms",
+        "[startup] gdb-interface-created: 254ms",
+        "[28564:1205/220520.182:ERROR:CONSOLE:1] \"Request Autofill.enable failed. {\"code\":-32601,\"message\":\"'Autofill.enable' wasn't found\"}\", source: devtools://devtools/bundled/core/protocol_client/protocol_client.js (1)",
+        "[28564:1205/220520.182:ERROR:CONSOLE:1] \"Request Autofill.setAddresses failed. {\"code\":-32601,\"message\":\"'Autofill.setAddresses' wasn't found\"}\", source: devtools://devtools/bundled/core/protocol_client/protocol_client.js (1)",
         "[startup] renderer-start",
         "Notifying GDB Interface that rendering is starting.",
         "[startup] renderer-end",
         "Notifying GDB Interface that rendering is complete.",
-        "[startup] main-window-ready-to-show: 4065ms",
-        "[startup] main-window-shown: 4125ms",
+        "[startup] main-window-ready-to-show: 4263ms",
+        "[startup] main-window-shown: 4396ms",
         "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
         "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
-        "Installed DevTools extension: [object Object]"
-      ]
-    },
-    {
-      "milestones": {
-        "app.ready": 46,
-        "main-window-created": 220,
-        "main-window-load-started": 236,
-        "gdb-interface-created": 238,
-        "main-window-ready-to-show": 546,
-        "main-window-shown": 600
-      },
-      "rawLines": [
-        "npm notice run revealgdb@0.9.2-3fca6d1 start",
-        "npm notice run electron . --remote-debugging-port=9222",
-        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/fb4724b9-00aa-46ed-9892-bc2ddb22acd7",
-        "[startup] app.ready: 46ms",
-        "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
-        "Display: (2560 x 1600)",
-        "Display: (4096 x 2160)",
-        "[startup] main-window-created: 220ms",
-        "[startup] main-window-load-started: 236ms",
-        "[startup] gdb-interface-created: 238ms",
-        "[startup] renderer-start",
-        "Notifying GDB Interface that rendering is starting.",
-        "[startup] renderer-end",
-        "Notifying GDB Interface that rendering is complete.",
-        "[startup] main-window-ready-to-show: 546ms",
-        "[startup] main-window-shown: 600ms",
-        "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
-        "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
-        "Installed DevTools extension: [object Object]"
-      ]
-    },
-    {
-      "milestones": {
-        "app.ready": 53,
-        "main-window-created": 291,
-        "main-window-load-started": 309,
-        "gdb-interface-created": 312,
-        "main-window-ready-to-show": 636,
-        "main-window-shown": 681
-      },
-      "rawLines": [
-        "npm notice run revealgdb@0.9.2-3fca6d1 start",
-        "npm notice run electron . --remote-debugging-port=9222",
-        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/92a19935-4c66-4e76-9470-bc27ce967dee",
-        "[startup] app.ready: 53ms",
-        "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
-        "Display: (2560 x 1600)",
-        "Display: (4096 x 2160)",
-        "[startup] main-window-created: 291ms",
-        "[startup] main-window-load-started: 309ms",
-        "[startup] gdb-interface-created: 312ms",
-        "[startup] renderer-start",
-        "Notifying GDB Interface that rendering is starting.",
-        "[startup] renderer-end",
-        "Notifying GDB Interface that rendering is complete.",
-        "[startup] main-window-ready-to-show: 636ms",
-        "[startup] main-window-shown: 681ms",
-        "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
-        "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
-        "Installed DevTools extension: [object Object]"
-      ]
-    },
-    {
-      "milestones": {
-        "app.ready": 44,
-        "main-window-created": 201,
-        "main-window-load-started": 223,
-        "gdb-interface-created": 225,
-        "main-window-ready-to-show": 576,
-        "main-window-shown": 629
-      },
-      "rawLines": [
-        "npm notice run revealgdb@0.9.2-3fca6d1 start",
-        "npm notice run electron . --remote-debugging-port=9222",
-        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/f7df9ced-a15c-4776-a8cf-1d8de9974fd5",
-        "[startup] app.ready: 44ms",
-        "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
-        "Display: (2560 x 1600)",
-        "Display: (4096 x 2160)",
-        "[startup] main-window-created: 201ms",
-        "[startup] main-window-load-started: 223ms",
-        "[startup] gdb-interface-created: 225ms",
-        "[startup] renderer-start",
-        "Notifying GDB Interface that rendering is starting.",
-        "[startup] renderer-end",
-        "Notifying GDB Interface that rendering is complete.",
-        "[startup] main-window-ready-to-show: 576ms",
-        "[startup] main-window-shown: 629ms",
-        "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
-        "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
-        "Installed DevTools extension: [object Object]"
+        "Installed DevTools extension: React Developer Tools"
       ]
     },
     {
       "milestones": {
         "app.ready": 47,
-        "main-window-created": 199,
-        "main-window-load-started": 214,
-        "gdb-interface-created": 216,
-        "main-window-ready-to-show": 537,
-        "main-window-shown": 588
+        "main-window-created": 197,
+        "main-window-load-started": 209,
+        "gdb-interface-created": 211,
+        "main-window-ready-to-show": 529,
+        "main-window-shown": 593
       },
       "rawLines": [
         "npm notice run revealgdb@0.9.2-3fca6d1 start",
         "npm notice run electron . --remote-debugging-port=9222",
-        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/969a5611-4372-4425-9f2a-368515503b85",
+        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/061888e3-1c0a-4e3f-9a40-6e556bef1528",
         "[startup] app.ready: 47ms",
         "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
         "Display: (2560 x 1600)",
         "Display: (4096 x 2160)",
-        "[startup] main-window-created: 199ms",
-        "[startup] main-window-load-started: 214ms",
-        "[startup] gdb-interface-created: 216ms",
+        "[startup] main-window-created: 197ms",
+        "[startup] main-window-load-started: 209ms",
+        "[startup] gdb-interface-created: 211ms",
         "[startup] renderer-start",
         "Notifying GDB Interface that rendering is starting.",
         "[startup] renderer-end",
         "Notifying GDB Interface that rendering is complete.",
-        "[startup] main-window-ready-to-show: 537ms",
-        "[startup] main-window-shown: 588ms"
+        "[startup] main-window-ready-to-show: 529ms",
+        "[startup] main-window-shown: 593ms",
+        "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
+        "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
+        "Installed DevTools extension: React Developer Tools"
+      ]
+    },
+    {
+      "milestones": {
+        "app.ready": 122,
+        "main-window-created": 357,
+        "main-window-load-started": 373,
+        "gdb-interface-created": 375,
+        "main-window-ready-to-show": 702,
+        "main-window-shown": 759
+      },
+      "rawLines": [
+        "npm notice run revealgdb@0.9.2-3fca6d1 start",
+        "npm notice run electron . --remote-debugging-port=9222",
+        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/aaa9ee82-9d65-44ee-ac15-f92ac69f5a06",
+        "[startup] app.ready: 122ms",
+        "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
+        "Display: (2560 x 1600)",
+        "Display: (4096 x 2160)",
+        "[startup] main-window-created: 357ms",
+        "[startup] main-window-load-started: 373ms",
+        "[startup] gdb-interface-created: 375ms",
+        "[startup] renderer-start",
+        "Notifying GDB Interface that rendering is starting.",
+        "[startup] renderer-end",
+        "Notifying GDB Interface that rendering is complete.",
+        "[startup] main-window-ready-to-show: 702ms",
+        "[startup] main-window-shown: 759ms",
+        "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
+        "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
+        "Installed DevTools extension: React Developer Tools"
+      ]
+    },
+    {
+      "milestones": {
+        "app.ready": 79,
+        "main-window-created": 243,
+        "main-window-load-started": 253,
+        "gdb-interface-created": 254,
+        "main-window-ready-to-show": 577,
+        "main-window-shown": 646
+      },
+      "rawLines": [
+        "npm notice run revealgdb@0.9.2-3fca6d1 start",
+        "npm notice run electron . --remote-debugging-port=9222",
+        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/c85bb811-5abc-4ee5-ab07-8339feddc3f1",
+        "[startup] app.ready: 79ms",
+        "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
+        "Display: (2560 x 1600)",
+        "Display: (4096 x 2160)",
+        "[startup] main-window-created: 243ms",
+        "[startup] main-window-load-started: 253ms",
+        "[startup] gdb-interface-created: 254ms",
+        "[startup] renderer-start",
+        "Notifying GDB Interface that rendering is starting.",
+        "[startup] renderer-end",
+        "Notifying GDB Interface that rendering is complete.",
+        "[startup] main-window-ready-to-show: 577ms",
+        "[startup] main-window-shown: 646ms",
+        "(electron) 'session.getAllExtensions' is deprecated and will be removed. Please use 'session.extensions.getAllExtensions' instead.",
+        "(electron) 'session.loadExtension' is deprecated and will be removed. Please use 'session.extensions.loadExtension' instead.",
+        "[81044:1205/220546.176:ERROR:CONSOLE:1] \"Request Autofill.enable failed. {\"code\":-32601,\"message\":\"'Autofill.enable' wasn't found\"}\", source: devtools://devtools/bundled/core/protocol_client/protocol_client.js (1)",
+        "[81044:1205/220546.176:ERROR:CONSOLE:1] \"Request Autofill.setAddresses failed. {\"code\":-32601,\"message\":\"'Autofill.setAddresses' wasn't found\"}\", source: devtools://devtools/bundled/core/protocol_client/protocol_client.js (1)",
+        "Installed DevTools extension: React Developer Tools"
+      ]
+    },
+    {
+      "milestones": {
+        "app.ready": 52,
+        "main-window-created": 232,
+        "main-window-load-started": 244,
+        "gdb-interface-created": 246,
+        "main-window-ready-to-show": 596,
+        "main-window-shown": 650
+      },
+      "rawLines": [
+        "npm notice run revealgdb@0.9.2-3fca6d1 start",
+        "npm notice run electron . --remote-debugging-port=9222",
+        "DevTools listening on ws://127.0.0.1:9222/devtools/browser/e65f06e2-39f8-4906-8709-7ccda9212989",
+        "[startup] app.ready: 52ms",
+        "Settings File: C:\\Users\\barry\\AppData\\Roaming\\revealgdb\\settings.json",
+        "Display: (2560 x 1600)",
+        "Display: (4096 x 2160)",
+        "[startup] main-window-created: 232ms",
+        "[startup] main-window-load-started: 244ms",
+        "[startup] gdb-interface-created: 246ms",
+        "[startup] renderer-start",
+        "Notifying GDB Interface that rendering is starting.",
+        "[startup] renderer-end",
+        "Notifying GDB Interface that rendering is complete.",
+        "[startup] main-window-ready-to-show: 596ms",
+        "[startup] main-window-shown: 650ms"
       ]
     }
   ],

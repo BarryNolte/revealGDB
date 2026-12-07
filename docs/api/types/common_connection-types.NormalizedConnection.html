@@ -21,7 +21,7 @@ All fields should be present and valid before a connection attempt is made.</p>
 </div></div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">NormalizedConnection</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#name">name</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#shell">shell</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#commands">commands</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#wsldistribution">wslDistribution</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/21eca2def37473f21d7c75c0fb7d91cc83bd2c47/src/common/connection-types.ts#L20">src/common/connection-types.ts:20</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/0fd176330828bac8f5bde1abe7dc6acbf0e10f19/src/common/connection-types.ts#L20">src/common/connection-types.ts:20</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -43,28 +43,28 @@ All fields should be present and valid before a connection attempt is made.</p>
 <div class="tsd-comment tsd-typography"><p>Display name for this connection configuration</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/21eca2def37473f21d7c75c0fb7d91cc83bd2c47/src/common/connection-types.ts#L22">src/common/connection-types.ts:22</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/0fd176330828bac8f5bde1abe7dc6acbf0e10f19/src/common/connection-types.ts#L22">src/common/connection-types.ts:22</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="shell"><span>shell</span><a href="#shell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">shell</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Shell executable path (e.g., <code>/bin/bash</code>, <code>C:\\Windows\\System32\\cmd.exe</code>)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/21eca2def37473f21d7c75c0fb7d91cc83bd2c47/src/common/connection-types.ts#L24">src/common/connection-types.ts:24</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/0fd176330828bac8f5bde1abe7dc6acbf0e10f19/src/common/connection-types.ts#L24">src/common/connection-types.ts:24</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="commands"><span>commands</span><a href="#commands" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">commands</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p>Array of commands to execute when establishing the connection</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/21eca2def37473f21d7c75c0fb7d91cc83bd2c47/src/common/connection-types.ts#L26">src/common/connection-types.ts:26</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/0fd176330828bac8f5bde1abe7dc6acbf0e10f19/src/common/connection-types.ts#L26">src/common/connection-types.ts:26</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="wsldistribution"><code class="tsd-tag">Optional</code><span>wsl<wbr/>Distribution</span><a href="#wsldistribution" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">wslDistribution</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Optional WSL distribution name if connecting via Windows Subsystem for Linux</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/21eca2def37473f21d7c75c0fb7d91cc83bd2c47/src/common/connection-types.ts#L28">src/common/connection-types.ts:28</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/BarryNolte/revealGDB/blob/0fd176330828bac8f5bde1abe7dc6acbf0e10f19/src/common/connection-types.ts#L28">src/common/connection-types.ts:28</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

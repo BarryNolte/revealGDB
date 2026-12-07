@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:58:20.045Z",
+  "generatedAt": "2026-12-06T06:06:52.873Z",
   "root": "C:\\Users\\barry\\Documents\\Projects\\revealGDB",
   "thresholds": {
     "warn": 15,
@@ -9,8 +9,8 @@
     {
       "name": "main",
       "fileCount": 72,
-      "fnCount": 661,
-      "avgCC": 9.81,
+      "fnCount": 664,
+      "avgCC": 9.93,
       "highCC": 0,
       "mediumCC": 2,
       "lowCC": 70,
@@ -171,11 +171,11 @@
         },
         {
           "file": "src/main/bootstrap.ts",
-          "sloc": 109,
-          "totalLines": 169,
-          "cyclomatic": 11,
-          "maxFnCC": 6,
-          "fnCount": 13,
+          "sloc": 141,
+          "totalLines": 213,
+          "cyclomatic": 20,
+          "maxFnCC": 12,
+          "fnCount": 16,
           "functions": [
             {
               "name": "configureAppSettings",
@@ -203,55 +203,73 @@
             },
             {
               "name": "warmSystemFonts",
-              "line": 100,
+              "line": 106,
               "cc": 1,
               "sloc": 14
             },
             {
               "name": "<anonymous>",
-              "line": 101,
+              "line": 107,
               "cc": 1,
               "sloc": 12
             },
             {
               "name": "<anonymous>",
-              "line": 102,
+              "line": 108,
               "cc": 1,
               "sloc": 10
             },
             {
               "name": "<anonymous>",
-              "line": 103,
+              "line": 109,
               "cc": 2,
               "sloc": 8
             },
             {
               "name": "maybeInstallDevTools",
-              "line": 120,
+              "line": 126,
               "cc": 2,
-              "sloc": 28
+              "sloc": 6
             },
             {
-              "name": "<anonymous>",
-              "line": 126,
-              "cc": 6,
+              "name": "installDevToolsInternal",
+              "line": 135,
+              "cc": 1,
               "sloc": 14
             },
             {
               "name": "<anonymous>",
-              "line": 142,
+              "line": 137,
+              "cc": 1,
+              "sloc": 3
+            },
+            {
+              "name": "<anonymous>",
+              "line": 140,
               "cc": 2,
               "sloc": 5
             },
             {
               "name": "<anonymous>",
-              "line": 147,
+              "line": 145,
               "cc": 1,
               "sloc": 3
             },
             {
+              "name": "processInstallerModule",
+              "line": 151,
+              "cc": 12,
+              "sloc": 40
+            },
+            {
+              "name": "<anonymous>",
+              "line": 185,
+              "cc": 4,
+              "sloc": 9
+            },
+            {
               "name": "collectVersionInfo",
-              "line": 157,
+              "line": 201,
               "cc": 1,
               "sloc": 12
             }
@@ -1382,7 +1400,7 @@
         {
           "file": "src/main/mi-interface/gdb-connector/gdb-connector-general.ts",
           "sloc": 69,
-          "totalLines": 136,
+          "totalLines": 135,
           "cyclomatic": 5,
           "maxFnCC": 4,
           "fnCount": 12,
@@ -1401,61 +1419,61 @@
             },
             {
               "name": "<anonymous>",
-              "line": 62,
+              "line": 61,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 66,
+              "line": 65,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 70,
+              "line": 69,
               "cc": 1,
               "sloc": 4
             },
             {
               "name": "<anonymous>",
-              "line": 75,
+              "line": 74,
               "cc": 1,
               "sloc": 4
             },
             {
               "name": "Send",
-              "line": 91,
+              "line": 90,
               "cc": 1,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 93,
+              "line": 92,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "SendRaw",
-              "line": 104,
+              "line": 103,
               "cc": 1,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 106,
+              "line": 105,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "End",
-              "line": 120,
+              "line": 119,
               "cc": 2,
               "sloc": 3
             },
             {
               "name": "IsRunning",
-              "line": 132,
+              "line": 131,
               "cc": 1,
               "sloc": 3
             }
@@ -1532,7 +1550,7 @@
         {
           "file": "src/main/mi-interface/gdb-parsers/gdb-locals.ts",
           "sloc": 255,
-          "totalLines": 482,
+          "totalLines": 464,
           "cyclomatic": 43,
           "maxFnCC": 5,
           "fnCount": 28,
@@ -3176,7 +3194,7 @@
         {
           "file": "src/main/mi-interface/mi-exec-handler.ts",
           "sloc": 96,
-          "totalLines": 134,
+          "totalLines": 129,
           "cyclomatic": 19,
           "maxFnCC": 8,
           "fnCount": 6,
@@ -3207,13 +3225,13 @@
             },
             {
               "name": "handleStoppedReason",
-              "line": 79,
+              "line": 78,
               "cc": 8,
               "sloc": 37
             },
             {
               "name": "handleSignalStopped",
-              "line": 125,
+              "line": 120,
               "cc": 3,
               "sloc": 8
             }
@@ -4530,26 +4548,26 @@
         {
           "file": "src/main/utilities/logger.ts",
           "sloc": 15,
-          "totalLines": 38,
+          "totalLines": 37,
           "cyclomatic": 3,
           "maxFnCC": 2,
           "fnCount": 3,
           "functions": [
             {
               "name": "debugLog",
-              "line": 16,
+              "line": 15,
               "cc": 2,
               "sloc": 6
             },
             {
               "name": "debugLogLines",
-              "line": 29,
+              "line": 28,
               "cc": 2,
               "sloc": 8
             },
             {
               "name": "<anonymous>",
-              "line": 34,
+              "line": 33,
               "cc": 1,
               "sloc": 3
             }
@@ -4700,7 +4718,7 @@
     {
       "name": "renderer",
       "fileCount": 66,
-      "fnCount": 711,
+      "fnCount": 715,
       "avgCC": 10.29,
       "highCC": 0,
       "mediumCC": 0,
@@ -4711,7 +4729,7 @@
         {
           "file": "src/renderer/App.tsx",
           "sloc": 451,
-          "totalLines": 613,
+          "totalLines": 612,
           "cyclomatic": 21,
           "maxFnCC": 8,
           "fnCount": 42,
@@ -4832,139 +4850,139 @@
             },
             {
               "name": "resizeDockManager",
-              "line": 150,
+              "line": 149,
               "cc": 1,
               "sloc": 7
             },
             {
               "name": "handleResize",
-              "line": 158,
+              "line": 157,
               "cc": 3,
               "sloc": 7
             },
             {
               "name": "handleAppChange",
-              "line": 172,
+              "line": 171,
               "cc": 2,
               "sloc": 6
             },
             {
               "name": "setupLayoutListeners",
-              "line": 185,
+              "line": 184,
               "cc": 1,
               "sloc": 12
             },
             {
               "name": "<anonymous>",
-              "line": 187,
+              "line": 186,
               "cc": 1,
               "sloc": 4
             },
             {
               "name": "<anonymous>",
-              "line": 191,
+              "line": 190,
               "cc": 1,
               "sloc": 4
             },
             {
               "name": "registerAllPanels",
-              "line": 204,
+              "line": 203,
               "cc": 1,
               "sloc": 51
             },
             {
               "name": "createDefaultLayout",
-              "line": 271,
+              "line": 270,
               "cc": 1,
               "sloc": 23
             },
             {
               "name": "<anonymous>",
-              "line": 285,
+              "line": 284,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "initializeDockManager",
-              "line": 298,
+              "line": 297,
               "cc": 5,
               "sloc": 33
             },
             {
               "name": "renderToolWindow",
-              "line": 403,
+              "line": 402,
               "cc": 1,
               "sloc": 9
             },
             {
               "name": "DockLayout",
-              "line": 418,
+              "line": 417,
               "cc": 1,
               "sloc": 10
             },
             {
               "name": "AppDialogs",
-              "line": 450,
+              "line": 449,
               "cc": 1,
               "sloc": 30
             },
             {
               "name": "App",
-              "line": 489,
+              "line": 488,
               "cc": 1,
               "sloc": 78
             },
             {
               "name": "<anonymous>",
-              "line": 497,
+              "line": 496,
               "cc": 1,
               "sloc": 54
             },
             {
               "name": "<anonymous>",
-              "line": 498,
+              "line": 497,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 503,
+              "line": 502,
               "cc": 8,
               "sloc": 25
             },
             {
               "name": "<anonymous>",
-              "line": 530,
+              "line": 529,
               "cc": 2,
               "sloc": 5
             },
             {
               "name": "<anonymous>",
-              "line": 540,
+              "line": 539,
               "cc": 1,
               "sloc": 8
             },
             {
               "name": "<anonymous>",
-              "line": 541,
+              "line": 540,
               "cc": 4,
               "sloc": 6
             },
             {
               "name": "<anonymous>",
-              "line": 554,
+              "line": 553,
               "cc": 2,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 586,
+              "line": 585,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 598,
+              "line": 597,
               "cc": 2,
               "sloc": 14
             }
@@ -7278,135 +7296,159 @@
         },
         {
           "file": "src/renderer/secondary.tsx",
-          "sloc": 348,
-          "totalLines": 418,
+          "sloc": 360,
+          "totalLines": 436,
           "cyclomatic": 33,
           "maxFnCC": 13,
-          "fnCount": 21,
+          "fnCount": 25,
           "functions": [
             {
+              "name": "__getDockManager__",
+              "line": 64,
+              "cc": 1,
+              "sloc": 3
+            },
+            {
+              "name": "__setDockManager__",
+              "line": 68,
+              "cc": 1,
+              "sloc": 3
+            },
+            {
+              "name": "__getDockMenuConnector__",
+              "line": 73,
+              "cc": 1,
+              "sloc": 3
+            },
+            {
+              "name": "__setDockMenuConnector__",
+              "line": 77,
+              "cc": 1,
+              "sloc": 3
+            },
+            {
               "name": "registerAllPanels",
-              "line": 63,
+              "line": 81,
               "cc": 1,
               "sloc": 51
             },
             {
               "name": "renderToolWindow",
-              "line": 179,
+              "line": 197,
               "cc": 1,
               "sloc": 9
             },
             {
               "name": "resizeDockManager",
-              "line": 189,
+              "line": 207,
               "cc": 2,
               "sloc": 10
             },
             {
               "name": "getSecondaryWindowLayoutIdFromLocation",
-              "line": 206,
+              "line": 224,
               "cc": 3,
               "sloc": 4
             },
             {
               "name": "resolveSavedSecondaryDockLayout",
-              "line": 211,
+              "line": 229,
               "cc": 13,
               "sloc": 37
             },
             {
               "name": "initializeDockManager",
-              "line": 254,
+              "line": 272,
               "cc": 5,
               "sloc": 31
             },
             {
               "name": "handleResize",
-              "line": 290,
+              "line": 308,
               "cc": 2,
               "sloc": 7
             },
             {
               "name": "moveAllPanelsToMainWindow",
-              "line": 299,
+              "line": 317,
               "cc": 3,
               "sloc": 14
             },
             {
               "name": "<anonymous>",
-              "line": 303,
+              "line": 321,
               "cc": 1,
               "sloc": 1
             },
             {
               "name": "<anonymous>",
-              "line": 307,
+              "line": 325,
               "cc": 1,
               "sloc": 6
             },
             {
               "name": "<anonymous>",
-              "line": 314,
+              "line": 332,
               "cc": 1,
               "sloc": 1
             },
             {
               "name": "SecondaryWindow",
-              "line": 317,
+              "line": 335,
               "cc": 1,
               "sloc": 48
             },
             {
               "name": "<anonymous>",
-              "line": 318,
+              "line": 336,
               "cc": 1,
               "sloc": 38
             },
             {
               "name": "<anonymous>",
-              "line": 319,
+              "line": 337,
               "cc": 2,
               "sloc": 5
             },
             {
               "name": "<anonymous>",
-              "line": 325,
+              "line": 343,
               "cc": 4,
               "sloc": 13
             },
             {
               "name": "<anonymous>",
-              "line": 339,
+              "line": 357,
               "cc": 1,
               "sloc": 10
             },
             {
               "name": "<anonymous>",
-              "line": 340,
+              "line": 358,
               "cc": 4,
               "sloc": 8
             },
             {
               "name": "<anonymous>",
-              "line": 352,
+              "line": 370,
               "cc": 3,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 371,
+              "line": 389,
               "cc": 1,
               "sloc": 4
             },
             {
               "name": "<anonymous>",
-              "line": 380,
+              "line": 398,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 404,
+              "line": 422,
               "cc": 2,
               "sloc": 13
             }
@@ -8442,7 +8484,7 @@
         {
           "file": "src/renderer/ToolWindows/useGdbCommandController.ts",
           "sloc": 338,
-          "totalLines": 452,
+          "totalLines": 460,
           "cyclomatic": 42,
           "maxFnCC": 6,
           "fnCount": 33,
@@ -8473,175 +8515,175 @@
             },
             {
               "name": "appendGdbHtmlMessage",
-              "line": 106,
+              "line": 114,
               "cc": 4,
               "sloc": 18
             },
             {
               "name": "useGdbCommandHistory",
-              "line": 134,
+              "line": 142,
               "cc": 1,
               "sloc": 34
             },
             {
               "name": "<anonymous>",
-              "line": 139,
+              "line": 147,
               "cc": 2,
               "sloc": 10
             },
             {
               "name": "<anonymous>",
-              "line": 150,
+              "line": 158,
               "cc": 3,
               "sloc": 5
             },
             {
               "name": "<anonymous>",
-              "line": 156,
+              "line": 164,
               "cc": 3,
               "sloc": 12
             },
             {
               "name": "subscribeMessageChannels",
-              "line": 185,
+              "line": 193,
               "cc": 1,
               "sloc": 46
             },
             {
               "name": "<anonymous>",
-              "line": 187,
+              "line": 195,
               "cc": 1,
               "sloc": 10
             },
             {
               "name": "<anonymous>",
-              "line": 197,
+              "line": 205,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 200,
+              "line": 208,
               "cc": 1,
               "sloc": 10
             },
             {
               "name": "<anonymous>",
-              "line": 210,
+              "line": 218,
               "cc": 1,
               "sloc": 10
             },
             {
               "name": "<anonymous>",
-              "line": 220,
+              "line": 228,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 223,
+              "line": 231,
               "cc": 1,
               "sloc": 7
             },
             {
               "name": "useGdbSubscriptions",
-              "line": 245,
+              "line": 253,
               "cc": 1,
               "sloc": 55
             },
             {
               "name": "<anonymous>",
-              "line": 255,
+              "line": 263,
               "cc": 2,
               "sloc": 44
             },
             {
               "name": "<anonymous>",
-              "line": 256,
+              "line": 264,
               "cc": 1,
               "sloc": 6
             },
             {
               "name": "<anonymous>",
-              "line": 258,
+              "line": 266,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 264,
+              "line": 272,
               "cc": 5,
               "sloc": 12
             },
             {
               "name": "<anonymous>",
-              "line": 287,
+              "line": 295,
               "cc": 3,
               "sloc": 8
             },
             {
               "name": "<anonymous>",
-              "line": 297,
+              "line": 305,
               "cc": 2,
               "sloc": 5
             },
             {
               "name": "useGdbKeyboardHandlers",
-              "line": 313,
+              "line": 321,
               "cc": 1,
               "sloc": 48
             },
             {
               "name": "<anonymous>",
-              "line": 320,
+              "line": 328,
               "cc": 6,
               "sloc": 16
             },
             {
               "name": "<anonymous>",
-              "line": 337,
+              "line": 345,
               "cc": 2,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 346,
+              "line": 354,
               "cc": 4,
               "sloc": 13
             },
             {
               "name": "useGdbCommandController",
-              "line": 370,
+              "line": 378,
               "cc": 1,
               "sloc": 75
             },
             {
               "name": "<anonymous>",
-              "line": 401,
+              "line": 409,
               "cc": 6,
               "sloc": 12
             },
             {
               "name": "<anonymous>",
-              "line": 414,
+              "line": 422,
               "cc": 2,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 422,
+              "line": 430,
               "cc": 1,
               "sloc": 1
             },
             {
               "name": "<anonymous>",
-              "line": 424,
+              "line": 432,
               "cc": 2,
               "sloc": 7
             },
             {
               "name": "<anonymous>",
-              "line": 432,
+              "line": 440,
               "cc": 1,
               "sloc": 4
             }
@@ -9180,7 +9222,7 @@
         {
           "file": "src/renderer/utilities/DockMenuConnector.ts",
           "sloc": 142,
-          "totalLines": 233,
+          "totalLines": 226,
           "cyclomatic": 20,
           "maxFnCC": 5,
           "fnCount": 15,
@@ -9253,25 +9295,25 @@
             },
             {
               "name": "hidePanel",
-              "line": 164,
+              "line": 157,
               "cc": 4,
               "sloc": 21
             },
             {
               "name": "showPanel",
-              "line": 186,
+              "line": 179,
               "cc": 5,
               "sloc": 19
             },
             {
               "name": "isVisible",
-              "line": 213,
+              "line": 206,
               "cc": 2,
               "sloc": 7
             },
             {
               "name": "activatePanel",
-              "line": 226,
+              "line": 219,
               "cc": 2,
               "sloc": 6
             }
@@ -9587,44 +9629,44 @@
         {
           "file": "src/renderer/utilities/window-dock-manager.ts",
           "sloc": 20,
-          "totalLines": 35,
+          "totalLines": 34,
           "cyclomatic": 1,
           "maxFnCC": 1,
           "fnCount": 6,
           "functions": [
             {
               "name": "constructor",
-              "line": 11,
+              "line": 10,
               "cc": 1,
               "sloc": 2
             },
             {
               "name": "setMainWindow",
-              "line": 16,
+              "line": 15,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "getMainWindow",
-              "line": 21,
+              "line": 20,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "addSecondaryWindow",
-              "line": 26,
+              "line": 25,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "deleteSecondaryWindow",
-              "line": 31,
+              "line": 30,
               "cc": 1,
               "sloc": 3
             },
             {
               "name": "<anonymous>",
-              "line": 32,
+              "line": 31,
               "cc": 1,
               "sloc": 1
             }
@@ -9880,7 +9922,7 @@
   ],
   "totals": {
     "files": 139,
-    "functions": 1409,
+    "functions": 1416,
     "fnOver25": 0,
     "fnOver15": 3
   },
@@ -9928,10 +9970,18 @@
     {
       "fnName": "resolveSavedSecondaryDockLayout",
       "file": "src/renderer/secondary.tsx",
-      "line": 211,
+      "line": 229,
       "cc": 13,
       "sloc": 37,
       "bucket": "renderer"
+    },
+    {
+      "fnName": "processInstallerModule",
+      "file": "src/main/bootstrap.ts",
+      "line": 151,
+      "cc": 12,
+      "sloc": 40,
+      "bucket": "main"
     },
     {
       "fnName": "restoreSavedSecondaryWindows",
@@ -10076,19 +10126,11 @@
       "cc": 8,
       "sloc": 13,
       "bucket": "main"
-    },
-    {
-      "fnName": "<anonymous>",
-      "file": "src/main/mi-interface/gdb-parsers/gdb-output-capture.ts",
-      "line": 203,
-      "cc": 8,
-      "sloc": 23,
-      "bucket": "main"
     }
   ],
   "deltas": {
     "main": {
-      "avgCC": 2.2,
+      "avgCC": 2.32,
       "highCC": -2,
       "fnOver25": -2,
       "fnOver15": -2
@@ -10107,7 +10149,7 @@
     },
     "totals": {
       "files": 25,
-      "functions": 485,
+      "functions": 492,
       "fnOver25": -2,
       "fnOver15": -2
     }
